@@ -1,0 +1,35 @@
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcryptjs');
+const { query } = require('../config/db');
+const AppError = require('../utils/AppError');
+const asyncHandler = require('../utils/asyncHandler');
+
+const sign = (user) => jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN || '7d' });
+const send = (res, user, status = 200) =>
+  res.status(status).json({ token: sign(user), user: { id: user.id, name: user.name, email: user.email, role: user.role } });
+
+exports.register = asyncHandler(async (req, res) => {
+  const { name, email, password, phone } = req.body;
+  if (!name || !email || !password) throw new AppError('Name, email and password are required');
+  if (password.length < 6) throw new AppError('Password must be at least 6 characters');
+  const hash = await bcrypt.hash(password, 10);
+  // role is never read from the request: public signups are always customers
+  const { rows } = await query(
+    `INSERT INTO users (name, email, password_hash, phone) VALUES ($1, LOWER($2), $3, $4) RETURNING id, name, email, role`,
+    [name, email, hash, phone || null]
+  );
+  send(res, rows[0], 201);
+});
+
+exports.login = asyncHandler(async (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password) throw new AppError('Email and password are required');
+  const { rows } = await query('SELECT * FROM users WHERE email = LOWER($1)', [email]);
+  const user = rows[0];
+  if (!user || !(await bcrypt.compare(password, user.password_hash))) throw new AppError('Wrong email or password', 401);
+  if (!user.is_active) throw new AppError('Account disabled', 403);
+  if (user.role !== 'customer') await query('UPDATE users SET last_seen = NOW() WHERE id = $1', [user.id]);
+  send(res, user);
+});
+
+exports.me = asyncHandler(async (req, res) => res.json({ user: req.user }));

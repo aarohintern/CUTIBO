@@ -1,0 +1,12 @@
+const r = require('express').Router();
+const c = require('../controllers/productController');
+const { protect, restrictTo } = require('../middleware/auth');
+const staff = [protect, restrictTo('admin', 'staff')];
+r.get('/', c.list);
+r.get('/admin/all', ...staff, c.adminList);
+r.get('/admin/trending', ...staff, c.trending);
+r.get('/:slug', c.getBySlug);
+r.post('/', ...staff, c.create);
+r.put('/:id', ...staff, c.update);
+r.delete('/:id', protect, restrictTo('admin'), c.remove);
+module.exports = r;

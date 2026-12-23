@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const c = require('../controllers/couponController');
+const { protect, restrictTo } = require('../middleware/auth');
+r.post('/validate', protect, c.validate);
+r.use(protect, restrictTo('admin', 'staff'));
+r.get('/', c.list);
+r.post('/', c.create);
+r.put('/:id', c.update);
+r.delete('/:id', restrictTo('admin'), c.remove);
+module.exports = r;

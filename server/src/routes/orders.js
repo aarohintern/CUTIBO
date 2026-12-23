@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const c = require('../controllers/orderController');
+const { protect, restrictTo } = require('../middleware/auth');
+r.use(protect);
+r.post('/', c.create);
+r.get('/mine', c.mine);
+r.get('/', restrictTo('admin', 'staff'), c.adminList);
+r.patch('/:id/status', restrictTo('admin', 'staff'), c.updateStatus);
+r.get('/:id/invoice', c.invoice);
+module.exports = r;
