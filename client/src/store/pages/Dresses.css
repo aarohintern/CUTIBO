@@ -1,0 +1,635 @@
+
+/* =========================================
+   CUTIBO - PREMIUM DRESSES COLLECTION
+   Rose Pink Luxury Theme
+========================================= */
+
+.dresses-page {
+    min-height: 100vh;
+    background: #fff9f6;
+    color: #342832;
+    overflow: hidden;
+}
+
+/* ---------- BREADCRUMB ---------- */
+
+.dresses-breadcrumb {
+    padding: 22px 7%;
+    font-size: 12px;
+    color: #94818a;
+    letter-spacing: 0.5px;
+}
+
+.dresses-breadcrumb a {
+    color: #c97891;
+    transition: color .3s;
+}
+
+.dresses-breadcrumb a:hover {
+    color: #a95670;
+}
+
+/* ---------- HERO BANNER ---------- */
+
+.dresses-hero {
+    position: relative;
+    min-height: 510px;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+    isolation: isolate;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255, 246, 247, .98) 0%,
+            rgba(255, 246, 247, .88) 38%,
+            rgba(255, 246, 247, .12) 100%
+        ),
+        url("https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=1800&q=90")
+        center 35% / cover no-repeat;
+}
+
+.dresses-hero::after {
+    content: "CUTIBO";
+    position: absolute;
+    right: 5%;
+    bottom: 20px;
+    z-index: -1;
+    color: rgba(255,255,255,.45);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(65px, 12vw, 150px);
+    letter-spacing: 12px;
+    font-weight: 700;
+}
+
+.dresses-hero-content {
+    max-width: 610px;
+    animation: dressesFadeUp 1s ease both;
+}
+
+.dresses-hero-content > span {
+    display: inline-block;
+    color: #b66b83;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3.5px;
+    margin-bottom: 15px;
+}
+
+.dresses-hero h1 {
+    margin: 15px 0 22px;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(43px, 5.4vw, 76px);
+    line-height: 1.12;
+    font-weight: 500;
+    color: #342832;
+}
+
+.dresses-hero h1 em {
+    display: inline-block;
+    color: #c97891;
+    font-weight: 500;
+}
+
+.dresses-hero p {
+    max-width: 440px;
+    color: #76636d;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.dresses-hero-content > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    padding: 16px 28px;
+    background: #c97891;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid #c97891;
+    transition: .35s ease;
+}
+
+.dresses-hero-content > a:hover {
+    background: #342832;
+    border-color: #342832;
+    transform: translateY(-4px);
+}
+
+/* ---------- COLLECTION SECTION ---------- */
+
+.dresses-collection {
+    max-width: 1500px;
+    margin: auto;
+    padding: 105px 7% 120px;
+}
+
+.dresses-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.dresses-heading > span {
+    color: #c97891;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.dresses-heading h2 {
+    margin: 17px 0 12px;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(34px, 4vw, 51px);
+    font-weight: 500;
+    color: #342832;
+}
+
+.dresses-heading p {
+    color: #8b7880;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Decorative divider */
+
+.dresses-heading::after {
+    content: "✧";
+    display: block;
+    margin-top: 22px;
+    color: #c97891;
+    font-size: 23px;
+}
+
+/* ---------- TOOLBAR ---------- */
+
+.dresses-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 38px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #efdee3;
+}
+
+.dress-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dress-filters button {
+    padding: 11px 22px;
+    border: 1px solid #ead5dc;
+    border-radius: 30px;
+    background: transparent;
+    color: #65515b;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .3s ease;
+}
+
+.dress-filters button:hover {
+    border-color: #c97891;
+    color: #c97891;
+}
+
+.dress-filters button.selected {
+    background: #c97891;
+    border-color: #c97891;
+    color: white;
+}
+
+.dresses-toolbar select {
+    min-width: 175px;
+    padding: 12px 17px;
+    border: 1px solid #ead5dc;
+    border-radius: 30px;
+    background: white;
+    color: #65515b;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+.dresses-toolbar select:focus {
+    border-color: #c97891;
+}
+
+/* ---------- PRODUCT GRID ---------- */
+
+.dress-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 35px 22px;
+}
+
+.dress-product-card {
+    min-width: 0;
+    position: relative;
+    animation: dressesFadeUp .7s ease both;
+}
+
+.dress-product-card:nth-child(2) {
+    animation-delay: .1s;
+}
+
+.dress-product-card:nth-child(3) {
+    animation-delay: .2s;
+}
+
+.dress-product-card:nth-child(4) {
+    animation-delay: .3s;
+}
+
+/* Product photograph */
+
+.dress-product-image {
+    position: relative;
+    height: 370px;
+    overflow: hidden;
+    background: #f5e7eb;
+}
+
+.dress-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.dress-product-card:hover .dress-product-image img {
+    transform: scale(1.075);
+}
+
+/* Wishlist */
+
+.dress-wishlist {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 41px;
+    height: 41px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,.95);
+    color: #c97891;
+    font-size: 23px;
+    transition: .3s ease;
+    box-shadow: 0 4px 15px rgba(60,30,40,.08);
+}
+
+.dress-wishlist:hover {
+    background: #c97891;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Product information */
+
+.dress-category {
+    display: block;
+    margin-top: 19px;
+    color: #c97891;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.dress-product-card h3 {
+    margin-top: 9px;
+    color: #342832;
+    font-family: "Playfair Display", serif;
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.5;
+    transition: color .3s;
+}
+
+.dress-product-card:hover h3 {
+    color: #c97891;
+}
+
+.dress-price {
+    margin-top: 9px;
+    color: #342832;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* View product button */
+
+.dress-add-button {
+    width: 100%;
+    margin-top: 17px;
+    padding: 13px;
+    border: 1px solid #d9a4b4;
+    background: transparent;
+    color: #a95670;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: .35s ease;
+}
+
+.dress-add-button:hover {
+    color: white;
+    background: #c97891;
+    border-color: #c97891;
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes dressesFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 1050px) {
+    .dress-product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px 18px;
+    }
+
+    .dress-product-image {
+        height: 330px;
+    }
+
+    .dresses-hero {
+        min-height: 440px;
+    }
+}
+
+@media (max-width: 750px) {
+    .dresses-hero {
+        min-height: 410px;
+        padding: 55px 7%;
+        background-position: 60% center;
+    }
+
+    .dress-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 15px;
+    }
+
+    .dress-product-image {
+        height: 300px;
+    }
+
+    .dresses-collection {
+        padding: 75px 5%;
+    }
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 480px) {
+    .dresses-breadcrumb {
+        padding: 17px 5%;
+    }
+
+    .dresses-hero {
+        min-height: 350px;
+        padding: 40px 6%;
+        background-position: 58% center;
+    }
+
+    .dresses-hero h1 {
+        font-size: 40px;
+    }
+
+    .dresses-hero p {
+        max-width: 300px;
+        font-size: 13px;
+    }
+
+    .dresses-hero-content > span {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .dresses-collection {
+        padding: 60px 5%;
+    }
+
+    .dresses-heading h2 {
+        font-size: 32px;
+    }
+
+    .dresses-heading p {
+        font-size: 12px;
+    }
+
+    .dresses-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dress-filters {
+        gap: 7px;
+    }
+
+    .dress-filters button {
+        padding: 9px 15px;
+        font-size: 10px;
+    }
+
+    .dresses-toolbar select {
+        width: 100%;
+    }
+
+    .dress-product-grid {
+        gap: 25px 12px;
+    }
+
+    .dress-product-image {
+        height: 220px;
+    }
+
+    .dress-product-card h3 {
+        font-size: 15px;
+    }
+
+    .dress-price {
+        font-size: 13px;
+    }
+
+    .dress-add-button {
+        padding: 11px 5px;
+        font-size: 9px;
+    }
+}
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .dresses-page *,
+    .dresses-page *::before,
+    .dresses-page *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* ---------- ADVANCED FILTER PANEL ---------- */
+
+.dress-filter-panel {
+    background: #fff;
+    border: 1px solid #f0dce2;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 28px rgba(80, 40, 55, 0.05);
+}
+
+.dress-filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.dress-filter-header h3 {
+    margin: 0 0 7px;
+    color: #342832;
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.dress-filter-header p {
+    margin: 0;
+    color: #94818a;
+    font-size: 13px;
+}
+
+.dress-clear-filter,
+.dress-no-results button {
+    padding: 10px 18px;
+    border: 1px solid #c97891;
+    border-radius: 25px;
+    background: #fff;
+    color: #c97891;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.dress-clear-filter:hover,
+.dress-no-results button:hover {
+    background: #c97891;
+    color: white;
+}
+
+.dress-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dress-filter-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #65515b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dress-filter-grid select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 13px;
+    border: 1px solid #ead5dc;
+    border-radius: 9px;
+    outline: none;
+    background: #fff9f6;
+    color: #65515b;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.dress-filter-grid select:focus {
+    border-color: #c97891;
+    box-shadow: 0 0 0 3px rgba(201, 120, 145, .1);
+}
+
+.dress-results-info {
+    margin: 20px 0;
+    color: #94818a;
+    font-size: 13px;
+}
+
+.dress-results-info strong {
+    color: #c97891;
+}
+
+.dress-no-results {
+    grid-column: 1 / -1;
+    padding: 55px 20px;
+    text-align: center;
+    background: white;
+    border: 1px solid #f0dce2;
+    border-radius: 15px;
+}
+
+.dress-no-results h3 {
+    color: #342832;
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+}
+
+.dress-no-results p {
+    color: #94818a;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* ---------- FILTER RESPONSIVENESS ---------- */
+
+@media (max-width: 1000px) {
+    .dress-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .dress-filter-panel {
+        padding: 19px 15px;
+    }
+
+    .dress-filter-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dress-filter-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .dress-clear-filter {
+        align-self: flex-end;
+    }
+}

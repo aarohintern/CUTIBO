@@ -1,0 +1,325 @@
+
+.essentials-page {
+    min-height: 100vh;
+    background: #fff9f6;
+    color: #342832;
+}
+
+.essentials-breadcrumb {
+    padding: 22px 7%;
+    display: flex;
+    gap: 12px;
+    color: #8b7880;
+    font-size: 13px;
+}
+
+.essentials-breadcrumb a:hover {
+    color: #c97891;
+}
+
+.essentials-hero {
+    min-height: 440px;
+    margin: 0 4%;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    padding: 65px 8%;
+    background:
+        linear-gradient(90deg, rgba(255, 239, 242, .97), rgba(255, 239, 242, .72), rgba(255, 239, 242, .08)),
+        url("https://www.babyforest.in/cdn/shop/files/1_4380c234-2b1a-4d90-8de3-55061a1b6d50.jpg?v=1712321494");
+    background-size: cover;
+    background-position: center;
+}
+
+.essentials-hero-content {
+    max-width: 550px;
+}
+
+.essentials-eyebrow,
+.essentials-heading > span {
+    color: #bd7189;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.essentials-hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.12;
+    margin: 22px 0;
+    color: #342832;
+}
+
+.essentials-hero h1 span {
+    color: #c97891;
+    font-style: italic;
+}
+
+.essentials-hero p {
+    max-width: 420px;
+    color: #71616a;
+    line-height: 1.8;
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+.essentials-shop-btn {
+    display: inline-flex;
+    gap: 25px;
+    align-items: center;
+    padding: 15px 24px;
+    background: #c97891;
+    color: white;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s ease;
+}
+
+.essentials-shop-btn:hover {
+    background: #a95670;
+    transform: translateY(-3px);
+}
+
+.essentials-collection {
+    padding: 85px 7%;
+}
+
+.essentials-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.essentials-heading h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(30px, 4vw, 43px);
+    margin: 15px 0 10px;
+}
+
+.essentials-heading p {
+    color: #897982;
+    font-size: 14px;
+}
+
+.essentials-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.essentials-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.essentials-filters button {
+    border: 1px solid #ead5dc;
+    border-radius: 25px;
+    padding: 10px 17px;
+    background: white;
+    color: #725c67;
+    font-size: 12px;
+    transition: .25s ease;
+}
+
+.essentials-filters button:hover,
+.essentials-filters button.active {
+    background: #c97891;
+    border-color: #c97891;
+    color: white;
+}
+
+.essentials-toolbar select {
+    border: 1px solid #ead5dc;
+    border-radius: 20px;
+    padding: 11px 15px;
+    background: white;
+    color: #594650;
+    outline: none;
+    font-size: 12px;
+}
+
+.essentials-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.essentials-product-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: .3s ease;
+    border: 1px solid #f2e5e9;
+}
+
+.essentials-product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(117, 70, 87, .12);
+}
+
+.essentials-product-image {
+    height: 285px;
+    position: relative;
+    overflow: hidden;
+    background: #f8e9ed;
+}
+
+.essentials-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.essentials-product-card:hover .essentials-product-image img {
+    transform: scale(1.06);
+}
+
+.essentials-wishlist {
+    position: absolute;
+    right: 13px;
+    top: 13px;
+    height: 36px;
+    width: 36px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #bd7189;
+    font-size: 21px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .08);
+}
+
+.essentials-wishlist.selected {
+    color: #d33c69;
+}
+
+.essentials-product-tag {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: rgba(255, 255, 255, .92);
+    color: #a65e77;
+    border-radius: 20px;
+    padding: 7px 11px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.essentials-product-info {
+    padding: 19px 16px;
+}
+
+.essentials-product-info > span {
+    color: #bd7189;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+}
+
+.essentials-product-info h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 9px 0 18px;
+    min-height: 42px;
+}
+
+.essentials-product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.essentials-product-bottom strong {
+    font-size: 15px;
+    color: #342832;
+}
+
+/* View Products Button */
+.essentials-product-bottom button {
+    border: none;
+    background: #c97891;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.essentials-product-bottom button:hover {
+    background: #a95670;
+    transform: translateY(-3px);
+}
+
+.essentials-empty {
+    text-align: center;
+    padding: 40px;
+    color: #897982;
+}
+
+@media (max-width: 1000px) {
+    .essentials-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .essentials-hero {
+        min-height: 390px;
+        margin: 0 3%;
+        padding: 35px 7%;
+        background-position: 62% center;
+    }
+
+    .essentials-hero h1 {
+        font-size: 39px;
+    }
+
+    .essentials-collection {
+        padding: 60px 5%;
+    }
+
+    .essentials-toolbar {
+        align-items: flex-start;
+    }
+
+    .essentials-filters {
+        gap: 7px;
+    }
+
+    .essentials-filters button {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .essentials-product-grid {
+        gap: 13px;
+    }
+
+    .essentials-product-image {
+        height: 205px;
+    }
+
+    .essentials-product-info {
+        padding: 13px 11px;
+    }
+
+    .essentials-product-info h3 {
+        font-size: 14px;
+    }
+
+    .essentials-product-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
