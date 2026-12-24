@@ -1,8 +1,9 @@
 
 import { useState } from "react";
 import "./Toys.css";
-
-const products = [
+import { useNavigate } from "react-router-dom";
+import { createStaticCartItem, useCart } from "../CartContext";
+export const products = [
     {
         id: 1,
         name: "Little Bear Soft Toy",
@@ -49,8 +50,9 @@ const initialFilters = {
 };
 
 function Toys() {
+    const navigate = useNavigate();
+    const { add, toggleWishlist, isWishlisted } = useCart();
     const [filters, setFilters] = useState(initialFilters);
-    const [wishlist, setWishlist] = useState([]);
 
     const updateFilter = (name, value) => {
         setFilters(previous => ({
@@ -78,14 +80,6 @@ function Toys() {
             (a, b) => b.price - a.price
         );
     }
-
-    const toggleWishlist = (id) => {
-        setWishlist(previous =>
-            previous.includes(id)
-                ? previous.filter(item => item !== id)
-                : [...previous, id]
-        );
-    };
 
     return (
         <div className="toys-page">
@@ -213,11 +207,13 @@ function Toys() {
                                     />
 
                                     <button
+                                        type="button"
                                         className="toy-wishlist"
-                                        onClick={() => toggleWishlist(product.id)}
+                                        onClick={() => toggleWishlist(createStaticCartItem(product, "toys"))}
+                                        aria-pressed={isWishlisted(createStaticCartItem(product, "toys"))}
                                         aria-label="Toggle wishlist"
                                     >
-                                        {wishlist.includes(product.id) ? "♥" : "♡"}
+                                        {isWishlisted(createStaticCartItem(product, "toys")) ? "♥" : "♡"}
                                     </button>
                                 </div>
 
@@ -231,8 +227,19 @@ function Toys() {
                                     ₹{product.price.toLocaleString("en-IN")}
                                 </p>
 
-                                <button className="toy-add-button">
+                                <button
+                                    type="button"
+                                    className="toy-add-button"
+                                    onClick={() => navigate(`/static-product/toys/${product.id}`)}
+                                >
                                     View Product ↗
+                                </button>
+                                <button
+                                    type="button"
+                                    className="toy-add-button"
+                                    onClick={() => add(createStaticCartItem(product, "toys"))}
+                                >
+                                    Add to Cart
                                 </button>
 
                             </article>

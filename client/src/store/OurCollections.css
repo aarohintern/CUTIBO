@@ -1,0 +1,300 @@
+.our-collections-page {
+    min-height: 100vh;
+    padding-bottom: 90px;
+    background: #fff9f6;
+    color: #342832;
+}
+
+.our-collections-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 7%;
+    color: #94818a;
+    font-size: 12px;
+    letter-spacing: .3px;
+}
+
+.our-collections-breadcrumb a {
+    color: #a95670;
+    text-decoration: none;
+}
+
+.our-collections-breadcrumb a:hover {
+    color: #c97891;
+}
+
+.our-collections-header {
+    padding: 42px 6% 48px;
+    text-align: center;
+    background-image:
+        linear-gradient(105deg, rgba(255, 249, 246, .94), rgba(255, 246, 247, .82) 56%, rgba(255, 249, 246, .76)),
+        url("https://www.babyforest.in/cdn/shop/files/1_4380c234-2b1a-4d90-8de3-55061a1b6d50.jpg?v=1712321494");
+    background-size: cover;
+    background-position: center, center 46%;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid #f0dce2;
+}
+
+.our-collections-eyebrow {
+    color: #b66b83;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.our-collections-header h1 {
+    margin: 14px 0 8px;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 500;
+}
+
+.our-collections-header h2 {
+    margin: 0;
+    color: #c97891;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 500;
+}
+
+.our-collections-header > p {
+    margin: 12px 0 26px;
+    color: #81747b;
+    font-size: 14px;
+}
+
+.our-collections-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.our-collections-filters a {
+    padding: 10px 18px;
+    border: 1px solid #ead5dc;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, .8);
+    color: #65515b;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.our-collections-filters a:hover,
+.our-collections-filters a.active {
+    border-color: #c97891;
+    background: #c97891;
+    color: white;
+}
+
+.our-collections-content {
+    width: min(1320px, 88%);
+    margin: 0 auto;
+    padding-top: 40px;
+}
+
+.our-collections-count {
+    margin: 0 0 20px;
+    color: #94818a;
+    font-size: 13px;
+}
+
+.our-collections-count strong {
+    color: #c97891;
+}
+
+.our-collections-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 22px;
+}
+
+.our-collections-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #f0e1e5;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 8px 24px rgba(80, 40, 55, .05);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.our-collections-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 32px rgba(80, 40, 55, .12);
+}
+
+.our-collections-image {
+    display: block;
+    aspect-ratio: 4 / 4.5;
+    overflow: hidden;
+    background: #f5e7eb;
+}
+
+.our-collections-image-wrap {
+    position: relative;
+}
+
+.our-collections-wishlist {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .95);
+    color: #c97891;
+    font-size: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .1);
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.our-collections-wishlist:hover {
+    background: #c97891;
+    color: white;
+}
+
+.our-collections-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.our-collections-card:hover .our-collections-image img {
+    transform: scale(1.05);
+}
+
+.our-collections-card-info {
+    padding: 18px 17px 20px;
+}
+
+.our-collections-category {
+    color: #c97891;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.our-collections-card h3 {
+    min-height: 48px;
+    margin: 8px 0;
+    color: #342832;
+    font-family: "Playfair Display", serif;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.our-collections-card-info > p {
+    margin: 0 0 15px;
+    color: #342832;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.our-collections-view-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d9a4b4;
+    color: #a95670;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: .3s ease;
+}
+
+.our-collections-card-actions {
+    display: grid;
+    gap: 8px;
+}
+
+.our-collections-cart-button {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #c97891;
+    border-radius: 2px;
+    background: #c97891;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.our-collections-cart-button:hover {
+    border-color: #342832;
+    background: #342832;
+}
+
+.our-collections-view-button:hover {
+    border-color: #c97891;
+    background: #c97891;
+    color: white;
+}
+
+@media (max-width: 1000px) {
+    .our-collections-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .our-collections-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 13px;
+    }
+
+    .our-collections-content {
+        width: 92%;
+    }
+
+    .our-collections-card-info {
+        padding: 14px 12px 15px;
+    }
+
+    .our-collections-card h3 {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .our-collections-breadcrumb {
+        padding: 18px 5%;
+    }
+
+    .our-collections-header {
+        padding: 34px 5% 38px;
+        background-position: center, 62% center;
+    }
+
+    .our-collections-filters {
+        gap: 7px;
+    }
+
+    .our-collections-filters a {
+        padding: 9px 13px;
+        font-size: 11px;
+    }
+
+    .our-collections-card h3 {
+        min-height: 42px;
+        font-size: 14px;
+    }
+}

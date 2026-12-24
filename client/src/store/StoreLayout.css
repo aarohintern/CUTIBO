@@ -1,0 +1,414 @@
+.store-layout {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: #fffaf8;
+  color: #342832;
+}
+
+.store-header {
+  position: sticky;
+  z-index: 1100;
+  top: 0;
+  border-bottom: 1px solid #f0e1e5;
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(16px);
+}
+
+.store-header-inner {
+  display: flex;
+  width: min(1320px, 100%);
+  min-height: 78px;
+  align-items: center;
+  gap: clamp(12px, 2vw, 27px);
+  margin: 0 auto;
+  padding: 10px 24px;
+}
+
+.store-wordmark {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  color: #49313f;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.store-wordmark span {
+  margin-top: 5px;
+  color: #bd7890;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.store-navigation {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 1.8vw, 25px);
+}
+
+.store-nav-link {
+  position: relative;
+  color: #594953;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.store-nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  left: 0;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: #bd7189;
+  content: "";
+  transition: transform .2s ease;
+}
+
+.store-nav-link:hover,
+.store-nav-link.active {
+  color: #a95670;
+}
+
+.store-nav-link:hover::after,
+.store-nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.store-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+}
+
+.store-mobile-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #f0e1e5;
+  border-radius: 50%;
+  background: #fff;
+  color: #49313f;
+}
+
+.store-sign-in {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  border-radius: 99px;
+  color: #594953;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease;
+}
+
+.store-sign-in:hover {
+  background: #fff1f4;
+  color: #a95670;
+}
+
+.store-account-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+}
+
+.store-account-links a,
+.store-account-links button {
+  border: 0;
+  background: transparent;
+  color: #594953;
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.store-account-links a:hover,
+.store-account-links button:hover {
+  color: #a95670;
+}
+
+.store-mobile-account-links {
+  display: none;
+}
+
+.store-main {
+  flex: 1 0 auto;
+}
+
+.store-footer {
+  margin-top: 56px;
+  background: #342832;
+  color: #f7e9ed;
+}
+
+.store-footer-inner {
+  display: grid;
+  width: min(1160px, 100%);
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 34px;
+  margin: 0 auto;
+  padding: 42px 24px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.store-footer-brand {
+  margin: 0 0 8px;
+  color: white;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.store-footer-heading {
+  margin: 0 0 10px;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.store-footer-inner ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.store-footer-inner a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.store-footer-inner a:hover {
+  color: #efb6c8;
+}
+
+.store-footer-copy {
+  margin: 0;
+  padding: 14px 20px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  color: #cdbdc5;
+  font-size: 10px;
+  text-align: center;
+}
+
+.store-header-icon {
+  position: relative;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: #49313f;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.store-header-icon:hover {
+  transform: translateY(-1px);
+  background: #fff1f4;
+  color: #a95670;
+}
+
+.store-header-badge {
+  position: absolute;
+  top: 0;
+  right: -1px;
+  display: grid;
+  min-width: 18px;
+  height: 18px;
+  place-items: center;
+  padding: 0 4px;
+  border: 1px solid #fff;
+  border-radius: 50px;
+  background: #bd7189;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.store-header-icon:focus-visible {
+  outline: 3px solid rgba(189, 113, 137, .4);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .store-header-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .store-header-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+}
+
+@media (max-width: 1040px) {
+  .store-header-inner {
+    gap: 12px;
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .store-navigation {
+    gap: 12px;
+  }
+
+  .store-nav-link {
+    font-size: 11px;
+  }
+
+  .store-account-links {
+    gap: 7px;
+  }
+}
+
+@media (max-width: 880px) {
+  .store-header-inner {
+    position: relative;
+    min-height: 72px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 16px;
+  }
+
+  .store-mobile-toggle {
+    display: grid;
+    order: 0;
+  }
+
+  .store-wordmark {
+    order: 1;
+    margin-right: auto;
+  }
+
+  .store-header-actions {
+    order: 2;
+  }
+
+  .store-navigation {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 22px 16px;
+    border-bottom: 1px solid #f0e1e5;
+    background: #fffaf8;
+    box-shadow: 0 15px 24px rgba(52, 40, 50, .09);
+  }
+
+  .store-navigation.is-open {
+    display: flex;
+  }
+
+  .store-nav-link {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0e1e5;
+    font-size: 13px;
+  }
+
+  .store-nav-link::after {
+    display: none;
+  }
+
+  .store-account-links {
+    display: none;
+  }
+
+  .store-mobile-account-links {
+    display: grid;
+    gap: 0;
+    padding-top: 4px;
+  }
+
+  .store-mobile-account-links a,
+  .store-mobile-account-links button {
+    padding: 12px 0;
+    border: 0;
+    border-bottom: 1px solid #f0e1e5;
+    background: transparent;
+    color: #594953;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    text-decoration: none;
+  }
+
+  .store-mobile-account-links a:hover,
+  .store-mobile-account-links button:hover {
+    color: #a95670;
+  }
+}
+
+@media (max-width: 480px) {
+  .store-header-inner {
+    gap: 5px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .store-mobile-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .store-wordmark {
+    font-size: 21px;
+  }
+
+  .store-wordmark span {
+    font-size: 6px;
+    letter-spacing: .1em;
+  }
+
+  .store-header-actions {
+    gap: 1px;
+  }
+
+  .store-sign-in {
+    width: 36px;
+    min-height: 36px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .store-sign-in span {
+    display: none;
+  }
+
+  .store-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 32px 22px;
+  }
+}

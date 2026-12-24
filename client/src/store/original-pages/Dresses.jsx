@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./Dresses.css";
-
-const products = [
+import { useNavigate } from "react-router-dom";
+export const products = [
     {
         id: 1,
         name: "Blush Floral Party Dress",
@@ -53,6 +53,8 @@ const products = [
 ];
 
 function Dresses() {
+
+    const navigate = useNavigate();
     const [filters, setFilters] = useState({
         gender: "All",
         size: "All",
@@ -287,10 +289,14 @@ function Dresses() {
                                 <p className="dress-price">
                                     ₹{product.price.toLocaleString("en-IN")}
                                 </p>
+                                <button
+    type="button"
+    className="dress-add-button"
+    onClick={() => navigate(`/static-product/dresses/${product.id}`)}
+>
+    View Product ↗
+</button>
 
-                                <button className="dress-add-button">
-                                    View Product ↗
-                                </button>
                             </article>
                         ))
                     ) : (

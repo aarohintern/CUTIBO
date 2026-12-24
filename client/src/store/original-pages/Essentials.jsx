@@ -34,6 +34,7 @@ const products = [
 ];
 
 function Essentials() {
+    const navigate = useNavigate();
     const [activeCategory, setActiveCategory] = useState("All");
     const [sortOrder, setSortOrder] = useState("featured");
     const [wishlist, setWishlist] = useState([]);
@@ -152,9 +153,8 @@ function Essentials() {
                                 />
 
                                 <button
-                                    className={`essentials-wishlist ${
-                                        wishlist.includes(product.id) ? "selected" : ""
-                                    }`}
+                                    className={`essentials-wishlist ${wishlist.includes(product.id) ? "selected" : ""
+                                        }`}
                                     onClick={() => toggleWishlist(product.id)}
                                     aria-label="Toggle wishlist"
                                 >
@@ -173,11 +173,11 @@ function Essentials() {
                                 <div className="essentials-product-bottom">
                                     <strong>₹{product.price.toLocaleString("en-IN")}</strong>
                                     <button
-                                        onClick={() =>
-                                            alert(`${product.name} selected!`)
-                                        }
+                                        type="button"
+                                        className="dress-add-button"
+                                        onClick={() => navigate(`/static-product/essentials/${product.id}`)}
                                     >
-                                        View Details ↗
+                                        View Products ↗
                                     </button>
                                 </div>
                             </div>
@@ -186,14 +186,16 @@ function Essentials() {
                     ))}
                 </div>
 
-                {filteredProducts.length === 0 && (
-                    <p className="essentials-empty">
-                        No products found in this category.
-                    </p>
-                )}
+                {
+                    filteredProducts.length === 0 && (
+                        <p className="essentials-empty">
+                            No products found in this category.
+                        </p>
+                    )
+                }
 
-            </section>
-        </div>
+            </section >
+        </div >
     );
 }
 

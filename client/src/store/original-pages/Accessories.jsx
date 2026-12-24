@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import "./Accessories.css";
+import { useNavigate } from "react-router-dom";
 
 const products = [
     {
@@ -34,6 +35,7 @@ const products = [
 ];
 
 function Accessories() {
+    const navigate = useNavigate();
     const [category, setCategory] = useState("All");
     const [sort, setSort] = useState("default");
     const [wishlist, setWishlist] = useState([]);
@@ -163,7 +165,10 @@ function Accessories() {
                                 ₹{product.price.toLocaleString("en-IN")}
                             </p>
 
-                            <button className="accessory-add-button">
+                            <button
+                                className="accessory-add-button"
+                                onClick={() => navigate(`/static-product/accessories/${product.id}`)}
+                            >
                                 View Product ↗
                             </button>
                         </article>

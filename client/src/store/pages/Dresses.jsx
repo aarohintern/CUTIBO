@@ -1,7 +1,8 @@
 import { useState } from "react";
 import "./Dresses.css";
-
-const products = [
+import { useNavigate } from "react-router-dom";
+import { createStaticCartItem, useCart } from "../CartContext";
+export const products = [
     {
         id: 1,
         name: "Blush Floral Party Dress",
@@ -53,6 +54,8 @@ const products = [
 ];
 
 function Dresses() {
+    const navigate = useNavigate();
+    const { add, toggleWishlist, isWishlisted } = useCart();
     const [filters, setFilters] = useState({
         gender: "All",
         size: "All",
@@ -63,8 +66,6 @@ function Dresses() {
         price: "All",
         sort: "default"
     });
-
-    const [wishlist, setWishlist] = useState([]);
 
     const updateFilter = (name, value) => {
         setFilters(previous => ({
@@ -106,14 +107,6 @@ function Dresses() {
     } else if (filters.sort === "high") {
         filteredProducts.sort((a, b) => b.price - a.price);
     }
-
-    const toggleWishlist = (id) => {
-        setWishlist(previous =>
-            previous.includes(id)
-                ? previous.filter(item => item !== id)
-                : [...previous, id]
-        );
-    };
 
     return (
         <div className="dresses-page">
@@ -270,11 +263,13 @@ function Dresses() {
                                     <img src={product.image} alt={product.name} />
 
                                     <button
+                                        type="button"
                                         className="dress-wishlist"
-                                        onClick={() => toggleWishlist(product.id)}
+                                        onClick={() => toggleWishlist(createStaticCartItem(product, "dresses"))}
+                                        aria-pressed={isWishlisted(createStaticCartItem(product, "dresses"))}
                                         aria-label="Toggle wishlist"
                                     >
-                                        {wishlist.includes(product.id) ? "♥" : "♡"}
+                                        {isWishlisted(createStaticCartItem(product, "dresses")) ? "♥" : "♡"}
                                     </button>
                                 </div>
 
@@ -288,8 +283,19 @@ function Dresses() {
                                     ₹{product.price.toLocaleString("en-IN")}
                                 </p>
 
-                                <button className="dress-add-button">
+                                <button
+                                    type="button"
+                                    className="dress-add-button"
+                                    onClick={() => navigate(`/static-product/dresses/${product.id}`)}
+                                >
                                     View Product ↗
+                                </button>
+                                <button
+                                    type="button"
+                                    className="dress-add-button"
+                                    onClick={() => add(createStaticCartItem(product, "dresses"))}
+                                >
+                                    Add to Cart
                                 </button>
                             </article>
                         ))

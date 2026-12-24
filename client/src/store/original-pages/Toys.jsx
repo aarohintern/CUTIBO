@@ -34,6 +34,7 @@ const products = [
 ];
 
 function Toys() {
+    const navigate = useNavigate();
     const [category, setCategory] = useState("All");
     const [sort, setSort] = useState("default");
     const [wishlist, setWishlist] = useState([]);
@@ -154,10 +155,12 @@ function Toys() {
                                 ₹{product.price.toLocaleString("en-IN")}
                             </p>
 
-                            <button className="toy-add-button">
-                                View Product ↗
+                            <button
+                                className="YOUR_EXISTING_BUTTON_CLASS"
+                                onClick={() => navigate(`/static-product/toys/${product.id}`)}
+                            >
+                                View Product
                             </button>
-
                         </article>
                     ))}
 

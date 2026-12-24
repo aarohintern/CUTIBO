@@ -255,6 +255,27 @@
     color: #8e435d;
 }
 
+.essentials-product-actions {
+    display: grid;
+    gap: 7px;
+}
+
+.essentials-product-actions button {
+    padding: 8px 10px;
+    border: 1px solid #c97891;
+    background: transparent;
+    color: #a95670;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.essentials-product-actions .essentials-add-to-cart {
+    background: #c97891;
+    color: white;
+}
+
 .essentials-empty {
     text-align: center;
     padding: 40px;

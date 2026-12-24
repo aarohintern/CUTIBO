@@ -54,6 +54,7 @@ const galleryImages = [
 ];
 
 function Gallery() {
+
     const [selectedImage, setSelectedImage] = useState(null);
 
     const closeLightbox = () => setSelectedImage(null);

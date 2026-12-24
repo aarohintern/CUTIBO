@@ -243,16 +243,22 @@
     color: #342832;
 }
 
+/* View Products Button */
 .essentials-product-bottom button {
     border: none;
-    background: transparent;
-    color: #bd7189;
+    background: #c97891;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 25px;
     font-size: 11px;
     font-weight: 700;
+    cursor: pointer;
+    transition: .3s ease;
 }
 
 .essentials-product-bottom button:hover {
-    color: #8e435d;
+    background: #a95670;
+    transform: translateY(-3px);
 }
 
 .essentials-empty {

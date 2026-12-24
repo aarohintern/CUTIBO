@@ -1,11 +1,14 @@
 
 import { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import Dresses from "./pages/Dresses";
 import Toys from "./pages/Toys";
 import "./OriginalStorefront.css";
 import Accessories from "./pages/Accessories";
 import Essentials from "./pages/Essentials";
+import { useCart } from "./CartContext";
+import { Heart, ShoppingBag } from "lucide-react";
+import ProductSearch from "./ProductSearch";
 
 // ==========================================
 // LOOKBOOK CATEGORIES
@@ -45,6 +48,7 @@ const lookbookItems = [
 const ageGroups = [
     {
         age: "0–1 Years",
+        slug: "newborn",
         name: "Newborn",
         images: [
             "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=650&q=85",
@@ -54,6 +58,7 @@ const ageGroups = [
     },
     {
         age: "1–3 Years",
+        slug: "toddler",
         name: "Toddler",
         images: [
             "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=650&q=85",
@@ -63,6 +68,7 @@ const ageGroups = [
     },
     {
         age: "3–5 Years",
+        slug: "preschool",
         name: "Preschool",
         images: [
             "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=650&q=85",
@@ -72,6 +78,7 @@ const ageGroups = [
     },
     {
         age: "5–6 Years",
+        slug: "kids",
         name: "Kids",
         images: [
             "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=650&q=85",
@@ -173,12 +180,9 @@ function App() {
     const isToysPage = location.pathname === "/toys";
     const isAccessoriesPage = location.pathname === "/accessories";
     const isEssentialsPage = location.pathname === "/essentials";
+    const { count: cartCount, wishlistCount } = useCart();
     
     const [menuOpen, setMenuOpen] = useState(false);
-    const [searchOpen, setSearchOpen] = useState(false);
-    const [searchText, setSearchText] = useState("");
-    const [wishlistCount, setWishlistCount] = useState(0);
-    const [cartCount, setCartCount] = useState(0);
     const [heroImageIndex, setHeroImageIndex] = useState(0);
 
     useEffect(() => {
@@ -237,84 +241,43 @@ function App() {
                     <a href="/accessories" onClick={closeMenu}>Accessories</a>
                     <a href="/essentials" onClick={closeMenu}>Essentials</a>
                     <a href="/#gallery" onClick={closeMenu}>Gallery</a>
+                    <Link to="/login" className="mobile-auth-link" onClick={closeMenu}>Sign In</Link>
                 </nav>
                 <div className="nav-actions">
 
-                    <button
-                        className="nav-icon"
-                        aria-label="Search"
-                        onClick={() => setSearchOpen(!searchOpen)}
-                    >
-                        ⌕
-                    </button>
+                    <ProductSearch />
 
-                    <button
-                        className="nav-icon count-icon"
-                        aria-label="Wishlist"
-                        onClick={() =>
-                            setWishlistCount((count) => count + 1)
-                        }
+                    <Link
+                        to="/wishlist"
+                        className="nav-icon-link count-icon"
+                        aria-label={`Wishlist${wishlistCount ? `, ${wishlistCount} ${wishlistCount === 1 ? "item" : "items"}` : ""}`}
                     >
-                        ♡
-
+                        <Heart aria-hidden="true" />
                         {wishlistCount > 0 && (
                             <span className="count-badge">
                                 {wishlistCount}
                             </span>
                         )}
-                    </button>
+                    </Link>
 
-                    <button
-                        className="nav-icon count-icon"
-                        aria-label="Shopping bag"
-                        onClick={() =>
-                            setCartCount((count) => count + 1)
-                        }
+                    <Link
+                        to="/cart"
+                        className="nav-icon-link count-icon"
+                        aria-label={`Shopping bag${cartCount ? `, ${cartCount} ${cartCount === 1 ? "item" : "items"}` : ""}`}
                     >
-                        ♧
-
+                        <ShoppingBag aria-hidden="true" />
                         {cartCount > 0 && (
                             <span className="count-badge">
                                 {cartCount}
                             </span>
                         )}
-                    </button>
+                    </Link>
 
-                    <a href="#contact" className="signin-button">
+                    <Link to="/login" className="signin-button" onClick={closeMenu}>
                         Sign In <span>↗</span>
-                    </a>
+                    </Link>
 
                 </div>
-
-                {searchOpen && (
-                    <form
-                        className="search-panel"
-                        onSubmit={(event) => {
-                            event.preventDefault();
-
-                            document
-                                .getElementById("collections")
-                                ?.scrollIntoView({
-                                    behavior: "smooth",
-                                });
-
-                            setSearchOpen(false);
-                        }}
-                    >
-                        <input
-                            value={searchText}
-                            onChange={(event) =>
-                                setSearchText(event.target.value)
-                            }
-                            placeholder="Search little treasures..."
-                            autoFocus
-                        />
-
-                        <button type="submit">
-                            Search
-                        </button>
-                    </form>
-                )}
 
             </header>
 <main>
@@ -621,8 +584,8 @@ function App() {
                                 <div className="age-grid">
 
                                     {ageGroups.map((group) => (
-                                        <a
-                                            href="#collections"
+                                        <Link
+                                            to={`/our-collections?age=${group.slug}`}
                                             className="age-card"
                                             key={group.name}
                                         >
@@ -645,7 +608,7 @@ function App() {
 
                                             <p>{group.age}</p>
 
-                                        </a>
+                                        </Link>
                                     ))}
 
                                 </div>

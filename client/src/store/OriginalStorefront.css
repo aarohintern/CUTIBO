@@ -196,6 +196,40 @@ section {
   transform: translateY(-2px);
 }
 
+.nav-actions .nav-icon-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  color: var(--plum);
+  font-size: 19px;
+  line-height: 1;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.nav-actions .nav-icon-link:hover {
+  color: var(--rose-dark);
+  transform: translateY(-2px);
+}
+
+.nav-actions .count-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  min-width: 17px;
+  height: 17px;
+  place-items: center;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--rose-dark);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+}
+
 .nav-actions svg {
   width: 19px;
   height: 19px;
@@ -3769,6 +3803,237 @@ header {
     font-weight: 700;
     letter-spacing: 1.3px;
     color: #bd7890;
+}
+
+/* Compact, accessible header controls for the active storefront layout. */
+.site-header .brand-logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.site-header {
+  display: flex;
+  min-height: 84px;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 28px);
+  padding: 8px 4%;
+}
+
+.site-header .nav-links {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.site-header .nav-actions {
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.site-header .nav-actions .nav-icon-link {
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  border-radius: 50%;
+}
+
+.site-header .nav-actions .nav-icon-link svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.8;
+}
+
+.site-header .nav-actions .count-badge {
+  top: 0;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  border: 1px solid var(--ivory);
+  font-size: 10px;
+}
+
+.site-header .nav-actions .signin-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 17px;
+  border-radius: 999px;
+  background: var(--plum);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.site-header .nav-actions .signin-button:hover {
+  transform: translateY(-1px);
+  background: var(--rose-dark);
+  color: white;
+}
+
+.mobile-menu-button,
+.mobile-auth-link {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .site-header {
+    position: sticky;
+    flex-wrap: wrap;
+    min-height: 74px;
+    gap: 8px;
+    padding: 7px 4%;
+  }
+
+  .site-header .brand-logo {
+    flex-direction: row;
+    margin-right: auto;
+  }
+
+  .site-header .cutibo-emblem {
+    width: 45px;
+    height: 45px;
+  }
+
+  .site-header .emblem-flower {
+    font-size: 29px;
+  }
+
+  .mobile-menu-button {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: white;
+    color: var(--plum);
+    font-size: 20px;
+  }
+
+  .site-header .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 6% 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--ivory);
+    box-shadow: 0 16px 25px rgba(52, 40, 50, .09);
+  }
+
+  .site-header .nav-links.nav-open {
+    display: flex;
+  }
+
+  .site-header .nav-links a {
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .site-header .nav-links a::after {
+    display: none;
+  }
+
+  .site-header .nav-links .mobile-auth-link {
+    display: block;
+    color: var(--rose-deep);
+    font-weight: 700;
+  }
+
+  .site-header .nav-actions {
+    margin-left: 0;
+  }
+
+  .site-header .nav-actions .signin-button {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    gap: 5px;
+    padding-right: 3%;
+    padding-left: 3%;
+  }
+
+  .site-header .brand-logo {
+    gap: 8px;
+  }
+
+  .site-header .cutibo-emblem {
+    width: 39px;
+    height: 39px;
+  }
+
+  .site-header .emblem-flower {
+    font-size: 25px;
+  }
+
+  .site-header .cutibo-logo-text {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  .site-header .cutibo-logo-text small {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .site-header .nav-actions {
+    gap: 2px;
+  }
+
+  .site-header .nav-actions .nav-icon-link {
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+  }
+
+  .site-header .nav-actions .nav-icon-link svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+.site-header .nav-actions .product-search-trigger {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+}
+
+.site-header .nav-actions .product-search-trigger:hover {
+  border-color: var(--border);
+  background: white;
+  color: var(--rose-deep);
+}
+
+@media (max-width: 480px) {
+  .site-header .nav-actions .product-search-trigger {
+    width: 36px;
+    height: 36px;
+  }
 }
 
 @media (max-width: 600px) {

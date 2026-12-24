@@ -1,8 +1,9 @@
 
 import { useState } from "react";
 import "./Essentials.css";
-
-const products = [
+import { useNavigate } from "react-router-dom";
+import { createStaticCartItem, useCart } from "../CartContext";
+export const products = [
     {
         id: 1,
         name: "Organic Cotton Baby Bodysuit",
@@ -53,8 +54,9 @@ const initialFilters = {
 };
 
 function Essentials() {
+    const navigate = useNavigate();
+    const { add, toggleWishlist, isWishlisted } = useCart();
     const [filters, setFilters] = useState(initialFilters);
-    const [wishlist, setWishlist] = useState([]);
 
     const categories = [
         "Baby Clothing",
@@ -73,15 +75,6 @@ function Essentials() {
     // Reset all filters
     const clearFilters = () => {
         setFilters({ ...initialFilters });
-    };
-
-    // Wishlist functionality
-    const toggleWishlist = (id) => {
-        setWishlist(previous =>
-            previous.includes(id)
-                ? previous.filter(item => item !== id)
-                : [...previous, id]
-        );
     };
 
     // Filter products
@@ -282,17 +275,19 @@ function Essentials() {
                                 />
 
                                 <button
+                                    type="button"
                                     className={`essentials-wishlist ${
-                                        wishlist.includes(product.id)
+                                        isWishlisted(createStaticCartItem(product, "essentials"))
                                             ? "selected"
                                             : ""
                                     }`}
                                     onClick={() =>
-                                        toggleWishlist(product.id)
+                                        toggleWishlist(createStaticCartItem(product, "essentials"))
                                     }
+                                    aria-pressed={isWishlisted(createStaticCartItem(product, "essentials"))}
                                     aria-label="Toggle wishlist"
                                 >
-                                    {wishlist.includes(product.id) ? "♥" : "♡"}
+                                    {isWishlisted(createStaticCartItem(product, "essentials")) ? "♥" : "♡"}
                                 </button>
 
                                 <span className="essentials-product-tag">
@@ -313,13 +308,23 @@ function Essentials() {
                                         ₹{product.price.toLocaleString("en-IN")}
                                     </strong>
 
-                                    <button
-                                        onClick={() =>
-                                            alert(`${product.name} selected!`)
-                                        }
-                                    >
-                                        View Details ↗
-                                    </button>
+                                    <div className="essentials-product-actions">
+                                        <button
+                                            type="button"
+                                            className="essentials-add-to-cart"
+                                            onClick={() => add(createStaticCartItem(product, "essentials"))}
+                                        >
+                                            Add to Cart
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                navigate(`/static-product/essentials/${product.id}`)
+                                            }
+                                        >
+                                            View Details ↗
+                                        </button>
+                                    </div>
 
                                 </div>
                             </div>

@@ -1,8 +1,8 @@
 
 import { useState } from "react";
 import "./Gallery.css";
-
-const galleryImages = [
+import { useNavigate } from "react-router-dom";
+export const galleryImages = [
     {
         id: 1,
         image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=85",

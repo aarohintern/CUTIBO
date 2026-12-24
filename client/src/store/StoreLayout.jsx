@@ -1,59 +1,76 @@
+// OWNER: Aiswarya. Storefront header, footer, and layout.
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Menu, ShoppingBag, User, X } from 'lucide-react';
+import { Heart, Menu, ShoppingBag, User, X } from 'lucide-react';
 import api from '../shared/api';
 import { useAuth } from '../shared/AuthContext';
 import { useCart } from './CartContext';
+import ProductSearch from './ProductSearch';
+import './StoreLayout.css';
 
 export default function StoreLayout() {
   const { user, logout } = useAuth();
-  const { count } = useCart();
+  const { count, wishlistCount } = useCart();
   const [cats, setCats] = useState([]);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => { api.get('/categories').then((r) => setCats(r.data)).catch(() => {}); }, []);
   useEffect(() => { setOpen(false); window.scrollTo(0, 0); }, [pathname]);
 
-  const link = 'text-sm font-medium text-slate-700 hover:text-brand';
   const links = (
     <>
-      <NavLink to="/" end className={link}>Home</NavLink>
-      {cats.map((c) => <NavLink key={c.id} to={`/shop?category=${c.slug}`} className={link}>{c.name}</NavLink>)}
-      <NavLink to="/gallery" className={link}>Gallery</NavLink>
+      <NavLink to="/" end className="store-nav-link" onClick={() => setOpen(false)}>Home</NavLink>
+      {cats.map((c) => <NavLink key={c.id} to={`/shop?category=${c.slug}`} className="store-nav-link" onClick={() => setOpen(false)}>{c.name}</NavLink>)}
+      <NavLink to="/gallery" className="store-nav-link" onClick={() => setOpen(false)}>Gallery</NavLink>
     </>
   );
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-30 border-b border-rose-100 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
-          <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X /> : <Menu />}</button>
-          <Link to="/" className="font-display text-2xl font-bold tracking-wide text-brand">CUTIBO</Link>
-          <nav className="hidden items-center gap-7 lg:flex">{links}</nav>
-          <div className="flex items-center gap-4">
-            {user ? (
-              <div className="hidden items-center gap-3 sm:flex">
-                <Link to="/orders" className={link}>My orders</Link>
-                {user.role !== 'customer' && <Link to="/admin" className={link}>Admin</Link>}
-                <button onClick={logout} className={link}>Log out</button>
+    <div className="store-layout">
+      <header className="store-header">
+        <div className="store-header-inner">
+          <button className="store-mobile-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
+            {open ? <X size={21} /> : <Menu size={21} />}
+          </button>
+          <Link to="/" className="store-wordmark">CUTIBO<span>THE LITTLE LUXURY BOUTIQUE</span></Link>
+          <nav className={`store-navigation${open ? ' is-open' : ''}`} aria-label="Main navigation">
+            {links}
+            {user && (
+              <div className="store-mobile-account-links">
+                <Link to="/profile" onClick={() => setOpen(false)}>My account</Link>
+                {user.role !== 'customer' && <Link to="/admin" onClick={() => setOpen(false)}>Admin</Link>}
+                <button onClick={() => { logout(); setOpen(false); }}>Log out</button>
               </div>
-            ) : <Link to="/login" className="flex items-center gap-1 text-sm font-medium text-slate-700 hover:text-brand"><User size={18} /> Sign in</Link>}
-            <Link to="/cart" className="relative" aria-label="Cart"><ShoppingBag />
-              {count > 0 && <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">{count}</span>}
+            )}
+          </nav>
+          <div className="store-header-actions">
+            <ProductSearch compact />
+            {user ? (
+              <div className="store-account-links">
+                <Link to="/profile">My account</Link>
+                {user.role !== 'customer' && <Link to="/admin">Admin</Link>}
+                <button onClick={logout}>Log out</button>
+              </div>
+            ) : <Link to="/login" className="store-sign-in" aria-label="Sign in"><User size={19} /><span>Sign in</span></Link>}
+            <Link to="/wishlist" className="store-header-icon" aria-label={`Wishlist${wishlistCount ? `, ${wishlistCount} ${wishlistCount === 1 ? 'item' : 'items'}` : ''}`}>
+              <Heart size={24} strokeWidth={1.8} aria-hidden="true" />
+              {wishlistCount > 0 && <span className="store-header-badge">{wishlistCount}</span>}
+            </Link>
+            <Link to="/cart" className="store-header-icon" aria-label={`Cart${count ? `, ${count} ${count === 1 ? 'item' : 'items'}` : ''}`}>
+              <ShoppingBag size={24} strokeWidth={1.8} aria-hidden="true" />
+              {count > 0 && <span className="store-header-badge">{count}</span>}
             </Link>
           </div>
         </div>
-        {open && <nav className="flex flex-col gap-4 border-t border-rose-100 px-4 py-4 lg:hidden">{links}
-          {user && <><Link to="/orders" className={link}>My orders</Link><button onClick={logout} className={`${link} text-left`}>Log out</button></>}</nav>}
       </header>
-      <main className="flex-1"><Outlet /></main>
-      <footer className="mt-16 bg-slate-900 text-slate-300">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3">
-          <div><p className="font-display text-2xl font-bold text-white">CUTIBO</p><p className="mt-3 text-sm">Premium kids wear, toys and baby essentials, curated with love in Kerala.</p></div>
-          <div><p className="font-semibold text-white">Shop</p><ul className="mt-3 space-y-2 text-sm">{cats.map((c) => <li key={c.id}><Link to={`/shop?category=${c.slug}`} className="hover:text-white">{c.name}</Link></li>)}</ul></div>
-          <div><p className="font-semibold text-white">Help</p><p className="mt-3 text-sm">Free shipping on orders above ₹999. Cash on delivery available.</p></div>
+      <main className="store-main"><Outlet /></main>
+      <footer className="store-footer">
+        <div className="store-footer-inner">
+          <div><p className="store-footer-brand">CUTIBO</p><p>Premium kids wear, toys and baby essentials, curated with love in Kerala.</p></div>
+          <div><p className="store-footer-heading">Shop</p><ul>{cats.map((c) => <li key={c.id}><Link to={`/shop?category=${c.slug}`}>{c.name}</Link></li>)}</ul></div>
+          <div><p className="store-footer-heading">Help</p><p>Free shipping on orders above ₹999. Cash on delivery available.</p></div>
         </div>
-        <p className="border-t border-slate-800 py-4 text-center text-xs">© {new Date().getFullYear()} Cutibo Kids Bay. Practice project.</p>
+        <p className="store-footer-copy">© {new Date().getFullYear()} Cutibo Kids Bay. Practice project.</p>
       </footer>
     </div>
   );
