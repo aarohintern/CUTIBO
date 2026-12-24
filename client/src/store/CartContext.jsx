@@ -4,6 +4,16 @@ const Ctx = createContext(null);
 export const useCart = () => useContext(Ctx);
 export const money = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
 
+export const createStaticCartItem = (product, storeCategory) => ({
+  ...product,
+  product_id: product.id,
+  source: 'static',
+  storeCategory,
+  qty: 1,
+  stock: Number(product.stock ?? 99),
+  size: product.size || null,
+});
+
 export function CartProvider({ children }) {
   const [items, setItems] = useState(() => { try { return JSON.parse(localStorage.getItem('cart') || '[]'); } catch { return []; } });
   useEffect(() => localStorage.setItem('cart', JSON.stringify(items)), [items]);
