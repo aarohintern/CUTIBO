@@ -64,7 +64,7 @@ export default function CrudPage({ title, listUrl, baseUrl, fields, columns, add
     } catch (err) { setError(errMsg(err)); }
   };
 
-  const input = 'mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none';
+  const input = 'mt-1.5 w-full rounded-xl border border-[#EEDDE2] bg-[#FFF9F6] px-3.5 py-2 text-sm text-[#342832] transition focus:border-brand focus:bg-white focus:outline-none';
   const set = (name, v) => setForm((f) => ({ ...f, [name]: v }));
 
   const control = (f) => {
@@ -81,25 +81,25 @@ export default function CrudPage({ title, listUrl, baseUrl, fields, columns, add
   };
 
   return (
-    <div>
+    <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">{title}</h1>
-        <button onClick={() => open(null)} className="flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"><Plus size={16} /> {addLabel}</button>
+        <h1 className="font-display text-2xl font-bold text-[#342832]">{title}</h1>
+        <button onClick={() => open(null)} className="flex items-center gap-2 rounded-full bg-[#342832] px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand"><Plus size={16} /> {addLabel}</button>
       </div>
-      {error && !editing && <p role="alert" className="mt-3 text-rose-600">{error}</p>}
+      {error && !editing && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm text-rose-700">{error}</p>}
 
-      <div className="mt-6 overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+      <div className="overflow-x-auto rounded-2xl border border-[#EEDDE2] bg-white shadow-sm">
         <table className="w-full min-w-[600px] text-left text-sm">
-          <thead className="border-b border-slate-200 text-slate-500"><tr>{columns.map((c) => <th key={c.label} className="p-3 font-medium">{c.label}</th>)}<th className="p-3" /></tr></thead>
+          <thead className="border-b border-[#EEDDE2] bg-[#FFF9F6] text-xs uppercase tracking-wider text-[#81747B]"><tr>{columns.map((c) => <th key={c.label} className="px-4 py-3 font-semibold">{c.label}</th>)}<th className="px-4 py-3" /></tr></thead>
           <tbody>
-            {!rows && <tr><td colSpan={columns.length + 1} className="p-4 text-slate-500">Loading…</td></tr>}
-            {rows?.length === 0 && <tr><td colSpan={columns.length + 1} className="p-4 text-slate-500">Nothing here yet. Use the button above to add the first item.</td></tr>}
+            {!rows && <tr><td colSpan={columns.length + 1} className="p-4 text-[#81747B]">Loading…</td></tr>}
+            {rows?.length === 0 && <tr><td colSpan={columns.length + 1} className="p-4 text-[#81747B]">Nothing here yet. Use the button above to add the first item.</td></tr>}
             {rows?.map((r) => (
-              <tr key={r.id} className="border-b border-slate-100 last:border-0">
-                {columns.map((c) => <td key={c.label} className="p-3">{c.render ? c.render(r) : String(r[c.key] ?? '')}</td>)}
-                <td className="whitespace-nowrap p-3 text-right">
-                  <button onClick={() => open(r)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100" aria-label="Edit"><Pencil size={16} /></button>
-                  <button onClick={() => remove(r)} className="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600" aria-label="Delete"><Trash2 size={16} /></button>
+              <tr key={r.id} className="border-b border-[#F8E3E8] last:border-0 hover:bg-[#FFF9F6]/60">
+                {columns.map((c) => <td key={c.label} className="px-4 py-3 text-[#342832]">{c.render ? c.render(r) : String(r[c.key] ?? '')}</td>)}
+                <td className="whitespace-nowrap px-4 py-3 text-right">
+                  <button onClick={() => open(r)} className="rounded-lg p-2 text-[#81747B] transition hover:bg-[#FFF1F5] hover:text-[#342832]" aria-label="Edit"><Pencil size={16} /></button>
+                  <button onClick={() => remove(r)} className="rounded-lg p-2 text-[#81747B] transition hover:bg-rose-50 hover:text-rose-600" aria-label="Delete"><Trash2 size={16} /></button>
                 </td>
               </tr>
             ))}
@@ -108,17 +108,17 @@ export default function CrudPage({ title, listUrl, baseUrl, fields, columns, add
       </div>
 
       {editing && (
-        <div className="fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-black/40 p-4" role="dialog" aria-modal="true" aria-label={editing === 'new' ? addLabel : 'Edit item'}>
-          <form onSubmit={save} className="my-8 w-full max-w-xl rounded-3xl bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between"><h2 className="text-lg font-bold">{editing === 'new' ? addLabel : 'Edit item'}</h2><button type="button" onClick={() => setEditing(null)} aria-label="Close"><X /></button></div>
+        <div className="fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-[#342832]/40 p-4 backdrop-blur-[1px]" role="dialog" aria-modal="true" aria-label={editing === 'new' ? addLabel : 'Edit item'}>
+          <form onSubmit={save} className="my-8 w-full max-w-xl rounded-3xl border border-[#EEDDE2] bg-white p-6 shadow-xl">
+            <div className="flex items-center justify-between"><h2 className="font-display text-xl font-bold text-[#342832]">{editing === 'new' ? addLabel : 'Edit item'}</h2><button type="button" onClick={() => setEditing(null)} className="rounded-lg p-1 text-[#81747B] hover:bg-[#FFF1F5]" aria-label="Close"><X size={18} /></button></div>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {fields.map((f) => f.type === 'checkbox'
-                ? <label key={f.name} className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" checked={!!form[f.name]} onChange={(e) => set(f.name, e.target.checked)} /> {f.label}</label>
-                : <div key={f.name} className={['textarea', 'lines'].includes(f.type) || f.wide ? 'sm:col-span-2' : ''}><label htmlFor={`f-${f.name}`} className="text-sm font-medium">{f.label}{f.required && ' *'}</label>{control(f)}{f.hint && <p className="mt-1 text-xs text-slate-500">{f.hint}</p>}</div>)}
+                ? <label key={f.name} className="flex items-center gap-2 text-sm font-medium text-[#342832]"><input type="checkbox" checked={!!form[f.name]} onChange={(e) => set(f.name, e.target.checked)} className="accent-brand" /> {f.label}</label>
+                : <div key={f.name} className={['textarea', 'lines'].includes(f.type) || f.wide ? 'sm:col-span-2' : ''}><label htmlFor={`f-${f.name}`} className="text-sm font-medium text-[#342832]">{f.label}{f.required && ' *'}</label>{control(f)}{f.hint && <p className="mt-1 text-xs text-[#81747B]">{f.hint}</p>}</div>)}
             </div>
-            {error && <p role="alert" className="mt-4 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
-            <div className="mt-6 flex justify-end gap-3"><button type="button" onClick={() => setEditing(null)} className="rounded-xl px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
-              <button disabled={busy} className="rounded-xl bg-slate-900 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-700 disabled:opacity-60">{busy ? 'Saving…' : 'Save'}</button></div>
+            {error && <p role="alert" className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
+            <div className="mt-6 flex justify-end gap-3"><button type="button" onClick={() => setEditing(null)} className="rounded-full px-4 py-2 text-sm font-medium text-[#81747B] hover:bg-[#FFF1F5]">Cancel</button>
+              <button disabled={busy} className="rounded-full bg-[#342832] px-5 py-2 text-sm font-semibold text-white transition hover:bg-brand disabled:opacity-60">{busy ? 'Saving…' : 'Save'}</button></div>
           </form>
         </div>
       )}

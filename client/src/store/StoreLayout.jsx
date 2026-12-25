@@ -74,8 +74,16 @@ export default function StoreLayout() {
           </button>
 
           <Link to="/" className="store-wordmark">
-            CUTIBO
-            <span>THE LITTLE LUXURY BOUTIQUE</span>
+            <img
+              src="/images/cutibo.png"
+              alt=""
+              className="store-logo-img"
+              onError={(e) => { e.currentTarget.style.display = 'none'; }}
+            />
+            <span className="store-wordmark-text">
+              CUTIBO
+              <span>THE LITTLE LUXURY BOUTIQUE</span>
+            </span>
           </Link>
 
           <nav
@@ -161,18 +169,25 @@ export default function StoreLayout() {
 
       <footer className="store-footer">
         <div className="store-footer-inner">
-
-          <div>
-            <p className="store-footer-brand">CUTIBO</p>
-            <p>
-              Premium kids wear, toys and baby essentials,
-              curated with love in Kerala.
+          <div className="store-footer-about">
+            <Link to="/" className="store-footer-logo-wrap">
+              <img
+                src="/images/cutibo.png"
+                alt="Cutibo"
+                className="store-footer-logo"
+                onError={(e) => { e.currentTarget.style.display = 'none'; }}
+              />
+              <p className="store-footer-brand">CUTIBO</p>
+            </Link>
+            <p className="store-footer-desc">
+              Premium kids wear, toys and baby essentials, curated with love in Kerala.
             </p>
           </div>
 
           <div>
             <p className="store-footer-heading">Shop</p>
-            <ul>
+            <ul className="store-footer-links">
+              <li><Link to="/shop">All products</Link></li>
               {cats.map((c) => (
                 <li key={c.id}>
                   <Link to={`/shop?category=${c.slug}`}>
@@ -184,17 +199,25 @@ export default function StoreLayout() {
           </div>
 
           <div>
-            <p className="store-footer-heading">Help</p>
-            <p>
-              Free shipping on orders above ₹999.
-              Cash on delivery available.
-            </p>
+            <p className="store-footer-heading">Account</p>
+            <ul className="store-footer-links">
+              <li><Link to="/cart">Shopping cart</Link></li>
+              <li><Link to="/wishlist">Wishlist</Link></li>
+              <li><Link to="/orders">My orders</Link></li>
+              <li><Link to={user ? '/profile' : '/login'}>{user ? 'My profile' : 'Sign in'}</Link></li>
+            </ul>
           </div>
 
+          <div>
+            <p className="store-footer-heading">Care & Delivery</p>
+            <p className="store-footer-desc">
+              Free shipping on orders above ₹999. Cash on delivery available across India.
+            </p>
+          </div>
         </div>
 
         <p className="store-footer-copy">
-          © {new Date().getFullYear()} Cutibo Kids Bay. Practice project.
+          © {new Date().getFullYear()} Cutibo Kids Bay · The Little Luxury Boutique.
         </p>
       </footer>
     </div>

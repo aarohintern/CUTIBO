@@ -21,7 +21,7 @@ export default function Products() {
         { label: '', render: (r) => r.images?.[0] ? <img src={r.images[0]} alt="" className="h-10 w-10 rounded-lg object-cover" /> : <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-100 text-brand">{r.name[0]}</span> },
         { label: 'Name', key: 'name' }, { label: 'Category', key: 'category_name' },
         { label: 'Price', render: (r) => '₹' + r.price }, { label: 'Stock', render: (r) => <span className={r.stock <= 5 ? 'font-semibold text-rose-600' : ''}>{r.stock}</span> },
-        { label: 'Trending', render: (r) => (v) => (v ? "Yes" : "No")(r.is_trending) }, { label: 'Visible', render: (r) => (v) => (v ? "Yes" : "No")(r.is_active) },
+        { label: 'Trending', render: (r) => (r.is_trending ? 'Yes' : 'No') }, { label: 'Visible', render: (r) => (r.is_active ? 'Yes' : 'No') },
       ]} />
   );
 }

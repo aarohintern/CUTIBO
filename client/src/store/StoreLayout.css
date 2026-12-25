@@ -28,18 +28,31 @@
 .store-wordmark {
   display: flex;
   flex: 0 0 auto;
-  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   color: #49313f;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  line-height: 1;
   text-decoration: none;
 }
 
-.store-wordmark span {
-  margin-top: 5px;
+.store-logo-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.store-wordmark-text {
+  display: flex;
+  flex-direction: column;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1;
+}
+
+.store-wordmark-text span {
+  margin-top: 4px;
   color: #bd7890;
   font-family: "DM Sans", Arial, sans-serif;
   font-size: 7px;
@@ -165,20 +178,38 @@
 .store-footer-inner {
   display: grid;
   width: min(1160px, 100%);
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 34px;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 32px;
   margin: 0 auto;
-  padding: 42px 24px;
-  font-size: 12px;
+  padding: 44px 24px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
+.store-footer-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.store-footer-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
 .store-footer-brand {
-  margin: 0 0 8px;
+  margin: 0;
   color: white;
   font-family: "Playfair Display", Georgia, serif;
   font-size: 24px;
   font-weight: 700;
+}
+
+.store-footer-desc {
+  color: #e4d4dc;
 }
 
 .store-footer-heading {
@@ -382,13 +413,18 @@
     height: 36px;
   }
 
-  .store-wordmark {
-    font-size: 21px;
+  .store-wordmark-text {
+    font-size: 20px;
   }
 
-  .store-wordmark span {
+  .store-wordmark-text span {
     font-size: 6px;
     letter-spacing: .1em;
+  }
+
+  .store-logo-img {
+    width: 30px;
+    height: 30px;
   }
 
   .store-header-actions {
