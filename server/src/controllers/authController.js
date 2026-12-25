@@ -63,4 +63,18 @@ exports.google = asyncHandler(async (req, res) => {
   send(res, user);
 });
 
-exports.me = asyncHandler(async (req, res) => res.json({ user: req.user }));
+exports.me = asyncHandler(async (req, res) => {
+  const { rows } = await query('SELECT id, name, email, phone, role FROM users WHERE id = $1', [req.user.id]);
+  res.json({ user: rows[0] || req.user });
+});
+
+exports.updateMe = asyncHandler(async (req, res) => {
+  const name = String(req.body.name || '').trim();
+  const phone = req.body.phone != null ? String(req.body.phone).trim() || null : null;
+  if (name.length < 2) throw new AppError('Name must be at least 2 characters');
+  const { rows } = await query(
+    'UPDATE users SET name = $2, phone = $3 WHERE id = $1 RETURNING id, name, email, phone, role',
+    [req.user.id, name, phone]
+  );
+  res.json({ user: rows[0] });
+});

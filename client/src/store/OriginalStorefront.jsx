@@ -7,6 +7,7 @@ import "./OriginalStorefront.css";
 import Accessories from "./pages/Accessories";
 import Essentials from "./pages/Essentials";
 import { useCart } from "./CartContext";
+import { useAuth } from "../shared/AuthContext";
 import { Heart, ShoppingBag } from "lucide-react";
 import ProductSearch from "./ProductSearch";
 
@@ -181,6 +182,7 @@ function App() {
     const isAccessoriesPage = location.pathname === "/accessories";
     const isEssentialsPage = location.pathname === "/essentials";
     const { count: cartCount, wishlistCount } = useCart();
+    const { user, logout } = useAuth();
     
     const [menuOpen, setMenuOpen] = useState(false);
     const [heroImageIndex, setHeroImageIndex] = useState(0);
@@ -243,7 +245,14 @@ function App() {
                     <a href="/accessories" onClick={closeMenu}>Accessories</a>
                     <a href="/essentials" onClick={closeMenu}>Essentials</a>
                     <a href="/#gallery" onClick={closeMenu}>Gallery</a>
-                    <Link to="/login" className="mobile-auth-link" onClick={closeMenu}>Sign In</Link>
+                    {user ? (
+                        <>
+                            <Link to="/profile" className="mobile-auth-link" onClick={closeMenu}>My Account</Link>
+                            <button type="button" className="mobile-auth-link" onClick={() => { logout(); closeMenu(); }}>Log out</button>
+                        </>
+                    ) : (
+                        <Link to="/login" className="mobile-auth-link" onClick={closeMenu}>Sign In</Link>
+                    )}
                 </nav>
                 <div className="nav-actions">
 
@@ -275,9 +284,20 @@ function App() {
                         )}
                     </Link>
 
-                    <Link to="/login" className="signin-button" onClick={closeMenu}>
-                        Sign In <span>↗</span>
-                    </Link>
+                    {user ? (
+                        <div className="store-account-links">
+                            <Link to="/profile" className="signin-button" onClick={closeMenu}>
+                                My Account
+                            </Link>
+                            <button type="button" onClick={() => { logout(); closeMenu(); }} className="store-logout-pill">
+                                Log out
+                            </button>
+                        </div>
+                    ) : (
+                        <Link to="/login" className="signin-button" onClick={closeMenu}>
+                            Sign In <span>↗</span>
+                        </Link>
+                    )}
 
                 </div>
 

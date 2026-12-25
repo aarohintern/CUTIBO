@@ -64,7 +64,7 @@ function formatDate(value) {
 }
 
 export default function Profile() {
-  const { user, logout } = useAuth();
+  const { user, updateProfile, logout } = useAuth();
   const { wishlist } = useCart();
   const navigate = useNavigate();
   const [activeSectionId, setActiveSectionId] = useState('profile');
@@ -75,6 +75,9 @@ export default function Profile() {
   const [profileLoading, setProfileLoading] = useState(true);
   const [ordersLoading, setOrdersLoading] = useState(true);
   const [retry, setRetry] = useState(0);
+  const [editForm, setEditForm] = useState({ name: user?.name || '', phone: user?.phone || '' });
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [saveMsg, setSaveMsg] = useState({ type: '', text: '' });
 
   useEffect(() => {
     if (!user) return undefined;
@@ -88,8 +91,10 @@ export default function Profile() {
     api.get('/auth/me')
       .then(({ data }) => {
         if (!active) return;
-        if (data?.user?.id) setAccount(data.user);
-        else setProfileError('Your account details could not be refreshed.');
+        if (data?.user?.id) {
+          setAccount(data.user);
+          setEditForm({ name: data.user.name || '', phone: data.user.phone || '' });
+        } else setProfileError('Your account details could not be refreshed.');
       })
       .catch((error) => {
         if (active) setProfileError(errMsg(error));
@@ -231,18 +236,67 @@ export default function Profile() {
                   <dd>{profile.email || 'Not provided'}</dd>
                 </div>
                 <div>
+                  <dt>Phone number</dt>
+                  <dd>{profile.phone || 'Not provided'}</dd>
+                </div>
+                <div>
                   <dt>Account type</dt>
                   <dd>{profile.role ? profile.role[0].toUpperCase() + profile.role.slice(1) : 'Customer'}</dd>
                 </div>
               </dl>
 
-              <div className="profile-notice">
-                <Info size={19} aria-hidden="true" />
-                <div>
-                  <strong>Profile editing is not available yet</strong>
-                  <p>Your current account details are shown above. Editing requires a profile-update API.</p>
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setSavingProfile(true);
+                  setSaveMsg({ type: '', text: '' });
+                  try {
+                    const updated = await updateProfile(editForm);
+                    setAccount(updated);
+                    setSaveMsg({ type: 'ok', text: 'Your profile details have been updated.' });
+                  } catch (err) {
+                    setSaveMsg({ type: 'err', text: errMsg(err) });
+                  } finally {
+                    setSavingProfile(false);
+                  }
+                }}
+                className="mt-6 rounded-2xl border border-[#EEDDE2] bg-[#FFF9F6] p-5"
+              >
+                <h3 className="font-display text-xl font-semibold text-[#342832]">Edit profile details</h3>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  <label className="block text-sm font-medium text-[#342832]">
+                    Full name
+                    <input
+                      required
+                      minLength={2}
+                      value={editForm.name}
+                      onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                      className="mt-1.5 w-full rounded-xl border border-[#EEDDE2] bg-white px-3.5 py-2.5 text-sm text-[#342832] focus:border-brand focus:outline-none"
+                    />
+                  </label>
+                  <label className="block text-sm font-medium text-[#342832]">
+                    Phone number
+                    <input
+                      type="tel"
+                      placeholder="10-digit mobile number"
+                      value={editForm.phone}
+                      onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
+                      className="mt-1.5 w-full rounded-xl border border-[#EEDDE2] bg-white px-3.5 py-2.5 text-sm text-[#342832] focus:border-brand focus:outline-none"
+                    />
+                  </label>
                 </div>
-              </div>
+                {saveMsg.text && (
+                  <p role={saveMsg.type === 'err' ? 'alert' : 'status'} className={`mt-3 text-sm ${saveMsg.type === 'err' ? 'text-rose-600' : 'text-emerald-700'}`}>
+                    {saveMsg.text}
+                  </p>
+                )}
+                <button
+                  disabled={savingProfile}
+                  className="mt-4 rounded-full bg-[#342832] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-brand disabled:opacity-60"
+                >
+                  {savingProfile ? 'Saving…' : 'Save changes'}
+                </button>
+              </form>
             </div>
           )}
 

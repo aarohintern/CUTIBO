@@ -5,4 +5,5 @@ r.post('/register', c.register);
 r.post('/login', c.login);
 r.post('/google', c.google);
 r.get('/me', protect, c.me);
+r.put('/me', protect, c.updateMe);
 module.exports = r;

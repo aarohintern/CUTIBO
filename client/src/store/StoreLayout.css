@@ -143,23 +143,26 @@
 .store-account-links {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 11px;
+  gap: 8px;
 }
 
-.store-account-links a,
-.store-account-links button {
-  border: 0;
+.store-logout-pill {
+  padding: 11px 16px;
+  border: 1px solid #EEDDE2;
+  border-radius: 30px;
   background: transparent;
-  color: #594953;
-  font: inherit;
-  text-decoration: none;
+  color: #342832;
+  font-family: var(--body);
+  font-size: 10px;
+  font-weight: 700;
   white-space: nowrap;
+  transition: all 0.2s ease;
 }
 
-.store-account-links a:hover,
-.store-account-links button:hover {
-  color: #a95670;
+.store-logout-pill:hover {
+  border-color: #C97891;
+  background: #FFF1F5;
+  color: #A95670;
 }
 
 .store-mobile-account-links {

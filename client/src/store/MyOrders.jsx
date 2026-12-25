@@ -26,12 +26,24 @@ export default function MyOrders() {
   const { user } = useAuth();
   const [orders, setOrders] = useState(null);
   const [error, setError] = useState('');
-  useEffect(() => { if (user) api.get('/orders/mine').then((r) => setOrders(r.data)).catch((e) => setError(errMsg(e))); }, [user]);
+  const loadOrders = () => api.get('/orders/mine').then((r) => setOrders(r.data)).catch((e) => setError(errMsg(e)));
+  useEffect(() => { if (user) loadOrders(); }, [user]);
   if (!user) return <Navigate to="/login?next=/orders" replace />;
 
   const invoice = async (o) => {
     try { const r = await api.get(`/orders/${o.id}/invoice`, { responseType: 'blob' }); window.open(URL.createObjectURL(r.data), '_blank'); }
     catch { setError('Could not open the invoice. Please try again.'); }
+  };
+
+  const cancelOrder = async (o) => {
+    if (!window.confirm(`Cancel order ${o.order_no}?`)) return;
+    setError('');
+    try {
+      await api.patch(`/orders/${o.id}/cancel`);
+      await loadOrders();
+    } catch (e) {
+      setError(errMsg(e));
+    }
   };
 
   return (
@@ -46,9 +58,16 @@ export default function MyOrders() {
             <div className="flex flex-wrap items-baseline justify-between gap-2"><b>{o.order_no}</b><span className="text-sm text-slate-500">{new Date(o.created_at).toLocaleDateString('en-IN', { dateStyle: 'medium' })}</span></div>
             <Tracker status={o.status} />
             <ul className="mt-4 space-y-1 text-sm">{o.items.map((i) => <li key={i.id} className="flex justify-between"><span>{i.name}{i.size && ` (${i.size})`} × {i.qty}</span><span>{money(i.price * i.qty)}</span></li>)}</ul>
-            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
               <span className="font-bold">{money(o.total)} <span className="text-xs font-normal capitalize text-slate-500">· {o.payment_method === 'cod' ? 'cash on delivery' : 'online'}, {o.payment_status}</span></span>
-              <button onClick={() => invoice(o)} className="text-sm font-semibold text-brand hover:underline">View invoice</button>
+              <div className="flex items-center gap-4">
+                {['placed', 'confirmed'].includes(o.status) && (
+                  <button onClick={() => cancelOrder(o)} className="text-sm font-semibold text-rose-600 hover:underline">
+                    Cancel order
+                  </button>
+                )}
+                <button onClick={() => invoice(o)} className="text-sm font-semibold text-brand hover:underline">View invoice</button>
+              </div>
             </div>
           </li>
         ))}

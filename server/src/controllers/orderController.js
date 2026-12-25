@@ -102,6 +102,24 @@ exports.updateStatus = asyncHandler(async (req, res) => {
   res.json(updated);
 });
 
+exports.cancel = asyncHandler(async (req, res) => {
+  const updated = await withTransaction(async (db) => {
+    const cur = (await db.query('SELECT * FROM orders WHERE id = $1 FOR UPDATE', [req.params.id])).rows[0];
+    if (!cur) throw new AppError('Order not found', 404);
+    if (cur.user_id !== req.user.id) throw new AppError('Not allowed', 403);
+    if (!['placed', 'confirmed'].includes(cur.status)) {
+      throw new AppError('Only placed or confirmed orders can be cancelled', 400);
+    }
+    await db.query(
+      `UPDATE products p SET stock = p.stock + oi.qty, sold_count = GREATEST(0, p.sold_count - oi.qty)
+       FROM order_items oi WHERE oi.order_id = $1 AND oi.product_id = p.id`, [cur.id]);
+    return (await db.query(
+      "UPDATE orders SET status = 'cancelled' WHERE id = $1 RETURNING *",
+      [cur.id])).rows[0];
+  });
+  res.json(updated);
+});
+
 // GET /api/orders/:id/invoice -> PDF (owner or staff/admin)
 exports.invoice = asyncHandler(async (req, res) => {
   const { rows } = await query('SELECT * FROM orders WHERE id = $1', [req.params.id]);

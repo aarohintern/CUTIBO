@@ -127,14 +127,12 @@ export default function StoreLayout() {
 
             {user ? (
               <div className="store-account-links">
-                <Link to="/profile">My account</Link>
-
-                <button onClick={logout}>Log out</button>
+                <Link to="/profile" className="signin-button">My Account</Link>
+                <button type="button" onClick={logout} className="store-logout-pill">Log out</button>
               </div>
             ) : (
-              <Link to="/login" className="store-sign-in" aria-label="Sign in">
-                <User size={19} />
-                <span>Sign in</span>
+              <Link to="/login" className="signin-button" aria-label="Sign in">
+                Sign In <span>↗</span>
               </Link>
             )}
 
