@@ -1,8 +1,9 @@
 // OWNER: Hannah. Cart page.
 import { Link, useNavigate } from 'react-router-dom';
 import { Trash2 } from 'lucide-react';
-import { money, useCart } from './CartContext';
+import { itemKey, money, useCart } from './CartContext';
 import { Img } from './ui';
+import CheckoutSteps from './CheckoutSteps';
 
 const FREE_SHIPPING_ABOVE = 999; // same rule as server/src/controllers/orderController.js
 
@@ -21,9 +22,12 @@ export default function Cart() {
   }
 
   const left = FREE_SHIPPING_ABOVE - subtotal;
+  // sample items are display-only (not in the database), so they cannot be ordered
+  const samples = items.filter((i) => i.source === 'static');
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
       <h1 className="font-display text-4xl font-bold">Your cart</h1>
+      <CheckoutSteps current={1} />
 
       <div className="mt-6 rounded-2xl bg-blush p-4 text-sm">
         {left > 0 ? <>Add <b>{money(left)}</b> more for <b>free shipping</b>.</> : <b>You have unlocked free shipping 🎉</b>}
@@ -32,10 +36,11 @@ export default function Cart() {
 
       <ul className="mt-6 divide-y">
         {items.map((i) => (
-          <li key={i.product_id + (i.size || '')} className="flex gap-4 py-4">
+          <li key={itemKey(i)} className="flex gap-4 py-4">
             <Img src={i.image} name={i.name} className="h-24 w-20 shrink-0 rounded-xl" />
             <div className="min-w-0 flex-1">
-              <Link to={`/product/${i.slug}`} className="font-semibold hover:text-brand">{i.name}</Link>
+              {i.slug ? <Link to={`/product/${i.slug}`} className="font-semibold hover:text-brand">{i.name}</Link> : <span className="font-semibold">{i.name}</span>}
+              {i.source === 'static' && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">Sample item</span>}
               {i.size && <p className="text-sm text-slate-500">Size {i.size}</p>}
               <p className="font-bold text-brand">{money(i.price)}</p>
               <div className="mt-2 flex items-center gap-2">
@@ -55,7 +60,8 @@ export default function Cart() {
 
       <div className="mt-6 flex items-center justify-between rounded-2xl bg-blush p-5"><span className="font-semibold">Subtotal</span><span className="text-xl font-bold">{money(subtotal)}</span></div>
       <p className="mt-2 text-xs text-slate-500">Shipping and coupons are applied at checkout.</p>
-      <button onClick={() => nav('/checkout')} className="mt-4 w-full rounded-full bg-brand py-3.5 font-semibold text-white hover:bg-plum">Proceed to checkout</button>
+      {samples.length > 0 && <p role="alert" className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-800">{samples.length} sample item{samples.length > 1 ? 's are' : ' is'} for display only and cannot be ordered yet. Remove {samples.length > 1 ? 'them' : 'it'} to continue.</p>}
+      <button onClick={() => nav('/checkout')} disabled={samples.length > 0} className="mt-4 w-full rounded-full bg-brand py-3.5 font-semibold text-white hover:bg-plum disabled:cursor-not-allowed disabled:opacity-50">Proceed to checkout</button>
     </div>
   );
 }

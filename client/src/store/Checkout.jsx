@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import api, { errMsg } from '../shared/api';
 import { useAuth } from '../shared/AuthContext';
-import { money, useCart } from './CartContext';
+import { itemKey, money, useCart } from './CartContext';
+import CheckoutSteps from './CheckoutSteps';
 
 const FIELDS = [
   ['full_name', 'Full name', 'name'], ['phone', 'Phone (10 digits)', 'tel'], ['line1', 'Address', 'street-address'],
@@ -34,7 +35,7 @@ export default function Checkout() {
 
   if (!user) return <Navigate to="/login?next=/checkout" replace />;
   if (done) return <Confirmation order={done} />;
-  if (!items.length) return <Navigate to="/cart" replace />;
+  if (!items.length || items.some((i) => i.source === 'static')) return <Navigate to="/cart" replace />; // sample items cannot be ordered
 
   const discount = coupon?.discount || 0;
   const shipping = subtotal - discount >= FREE_SHIPPING_ABOVE ? 0 : SHIPPING_FEE;
@@ -68,6 +69,7 @@ export default function Checkout() {
     <form onSubmit={place} noValidate className="mx-auto grid max-w-5xl gap-10 px-4 py-10 md:grid-cols-5">
       <div className="md:col-span-3">
         <h1 className="font-display text-4xl font-bold">Checkout</h1>
+        <CheckoutSteps current={2} />
         <h2 className="mt-6 font-semibold">Delivery address</h2>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
           {FIELDS.map(([k, label, auto]) => (
@@ -86,7 +88,7 @@ export default function Checkout() {
       <aside className="md:col-span-2">
         <div className="rounded-3xl bg-blush p-6 md:sticky md:top-24">
           <h2 className="font-semibold">Order summary</h2>
-          <ul className="mt-3 space-y-1 text-sm">{items.map((i) => <li key={i.product_id + (i.size || '')} className="flex justify-between"><span className="truncate pr-2">{i.name}{i.size && ` (${i.size})`} × {i.qty}</span><span>{money(i.price * i.qty)}</span></li>)}</ul>
+          <ul className="mt-3 space-y-1 text-sm">{items.map((i) => <li key={itemKey(i)} className="flex justify-between"><span className="truncate pr-2">{i.name}{i.size && ` (${i.size})`} × {i.qty}</span><span>{money(i.price * i.qty)}</span></li>)}</ul>
           <div className="mt-4 flex gap-2">
             <input value={code} onChange={(e) => setCode(e.target.value)} disabled={!!coupon} placeholder="Coupon code" aria-label="Coupon code" className="min-w-0 flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm disabled:bg-slate-100" />
             {coupon ? <button type="button" onClick={removeCoupon} className="rounded-xl border-2 border-slate-400 px-4 text-sm font-semibold text-slate-600">Remove</button>
@@ -110,7 +112,8 @@ function Confirmation({ order }) {
   const a = order.shipping_address;
   return (
     <div className="mx-auto max-w-xl px-4 py-16 text-center">
-      <h1 className="font-display text-4xl font-bold">Thank you! 🎉</h1>
+      <div className="flex justify-center"><CheckoutSteps current={3} /></div>
+      <h1 className="mt-6 font-display text-4xl font-bold">Thank you! 🎉</h1>
       <p className="mt-3 text-slate-600">Your order <b>{order.order_no}</b> is placed.</p>
       <div className="mt-8 rounded-3xl bg-blush p-6 text-left text-sm">
         <ul className="space-y-1">{order.items.map((i) => <li key={i.product_id + (i.size || '')} className="flex justify-between"><span>{i.name} × {i.qty}</span><span>{money(i.price * i.qty)}</span></li>)}</ul>
