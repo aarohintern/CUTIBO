@@ -1,7 +1,14 @@
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: { extend: {
-    fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], display: ['Fraunces', 'Georgia', 'serif'] },
-    colors: { brand: '#ee3366', plum: '#ac2188', blush: '#fff1f5' },
+    fontFamily: {
+      sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+      display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+    },
+    colors: {
+      brand: '#C97891',
+      plum: '#342832',
+      blush: '#FCEBF0',
+    },
   } },
 };

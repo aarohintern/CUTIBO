@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Dresses.css";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { createStaticCartItem, useCart } from "../CartContext";
 export const products = [
     {
@@ -55,9 +55,11 @@ export const products = [
 
 function Dresses() {
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
     const { add, toggleWishlist, isWishlisted } = useCart();
+    const initialGender = searchParams.get("gender") || "All";
     const [filters, setFilters] = useState({
-        gender: "All",
+        gender: initialGender,
         size: "All",
         age: "All",
         occasion: "All",
@@ -66,6 +68,11 @@ function Dresses() {
         price: "All",
         sort: "default"
     });
+
+    useEffect(() => {
+        const g = searchParams.get("gender");
+        setFilters((prev) => ({ ...prev, gender: g || "All" }));
+    }, [searchParams]);
 
     const updateFilter = (name, value) => {
         setFilters(previous => ({

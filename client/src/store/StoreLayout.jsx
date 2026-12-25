@@ -37,18 +37,21 @@ export default function StoreLayout() {
       <NavLink to="/" end className="store-nav-link" onClick={() => setOpen(false)}>
         Home
       </NavLink>
-
-      {cats.map((c) => (
-        <NavLink
-          key={c.id}
-          to={`/shop?category=${c.slug}`}
-          className="store-nav-link"
-          onClick={() => setOpen(false)}
-        >
-          {c.name}
-        </NavLink>
-      ))}
-
+      <NavLink to="/dresses" className="store-nav-link" onClick={() => setOpen(false)}>
+        Dresses
+      </NavLink>
+      <NavLink to="/toys" className="store-nav-link" onClick={() => setOpen(false)}>
+        Toys
+      </NavLink>
+      <NavLink to="/accessories" className="store-nav-link" onClick={() => setOpen(false)}>
+        Accessories
+      </NavLink>
+      <NavLink to="/essentials" className="store-nav-link" onClick={() => setOpen(false)}>
+        Essentials
+      </NavLink>
+      <NavLink to="/shop" className="store-nav-link" onClick={() => setOpen(false)}>
+        Shop All
+      </NavLink>
       <NavLink
         to="/gallery"
         className="store-nav-link"
@@ -61,6 +64,17 @@ export default function StoreLayout() {
 
   return (
     <div className="store-layout">
+      <div className="announcement-bar">
+        <div className="announcement-track">
+          <span>✦ NEW ARRIVALS ARE HERE</span>
+          <span>♡ LITTLE STYLES, BIG SMILES</span>
+          <span>✦ SHOP BOYS & GIRLS</span>
+          <span>♡ TOYS & BABY ESSENTIALS</span>
+          <span>✦ FREE SHIPPING ABOVE ₹999</span>
+          <span>♡ LITTLE STYLES, BIG SMILES</span>
+        </div>
+      </div>
+
       <header className="store-header">
         <div className="store-header-inner">
 

@@ -1,7 +1,8 @@
-// OWNER: Hannah. Cart + wishlist state, saved in the browser, with add-to-cart toast & chime.
+// OWNER: Hannah. Cart + wishlist state, saved in the browser, synced with DB catalog, with toast & chime.
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, X } from 'lucide-react';
+import api from '../shared/api';
 
 const Ctx = createContext(null);
 export const useCart = () => useContext(Ctx);
@@ -76,8 +77,38 @@ export const createApiCartItem = (product, size = null) => ({
 export function CartProvider({ children }) {
   const [items, setItems] = useState(() => readStoredItems('cart'));
   const [wishlist, setWishlist] = useState(() => readStoredItems('wishlist'));
+  const [catalogByName, setCatalogByName] = useState({});
   const [toast, setToast] = useState(null);
   const timerRef = useRef(null);
+
+  // Load real DB products once so storefront items automatically resolve to DB catalog items
+  useEffect(() => {
+    api.get('/products?limit=50')
+      .then((r) => {
+        const list = r.data?.items || [];
+        const map = {};
+        list.forEach((p) => {
+          if (p.name) map[p.name.trim().toLowerCase()] = p;
+        });
+        setCatalogByName(map);
+      })
+      .catch(() => {});
+  }, []);
+
+  const resolveCatalogItem = (item, map = catalogByName) => {
+    if (!item || item.source !== 'static' || !item.name) return item;
+    const match = map[item.name.trim().toLowerCase()];
+    if (!match) return item;
+    const resolved = createApiCartItem(match, item.size);
+    return { ...resolved, qty: item.qty || 1 };
+  };
+
+  // Upgrade any previously stored static items in cart/wishlist once DB catalog loads
+  useEffect(() => {
+    if (!Object.keys(catalogByName).length) return;
+    setItems((curr) => curr.map((i) => resolveCatalogItem(i, catalogByName)));
+    setWishlist((curr) => curr.map((i) => resolveCatalogItem(i, catalogByName)));
+  }, [catalogByName]);
 
   useEffect(() => localStorage.setItem('cart', JSON.stringify(items)), [items]);
   useEffect(() => localStorage.setItem('wishlist', JSON.stringify(wishlist)), [wishlist]);
@@ -91,7 +122,8 @@ export function CartProvider({ children }) {
   };
 
   const same = (a, b) => itemKey(a) === itemKey(b);
-  const add = (item) => {
+  const add = (rawItem) => {
+    const item = resolveCatalogItem(rawItem);
     setItems((current) => {
       const quantity = Math.max(1, Number(item.qty) || 1);
       const existing = current.find((entry) => same(entry, item));
@@ -107,10 +139,19 @@ export function CartProvider({ children }) {
   const remove = (item) => setItems((current) => current.filter((entry) => !same(entry, item)));
   const clear = () => setItems([]);
 
-  const addToWishlist = (item) => setWishlist((current) => (current.some((e) => same(e, item)) ? current : [...current, item]));
+  const addToWishlist = (rawItem) => {
+    const item = resolveCatalogItem(rawItem);
+    setWishlist((current) => (current.some((e) => same(e, item)) ? current : [...current, item]));
+  };
   const removeFromWishlist = (item) => setWishlist((current) => current.filter((e) => !same(e, item)));
-  const toggleWishlist = (item) => setWishlist((current) => (current.some((e) => same(e, item)) ? current.filter((e) => !same(e, item)) : [...current, item]));
-  const isWishlisted = (item) => wishlist.some((e) => same(e, item));
+  const toggleWishlist = (rawItem) => {
+    const item = resolveCatalogItem(rawItem);
+    setWishlist((current) => (current.some((e) => same(e, item)) ? current.filter((e) => !same(e, item)) : [...current, item]));
+  };
+  const isWishlisted = (rawItem) => {
+    const item = resolveCatalogItem(rawItem);
+    return wishlist.some((e) => same(e, item));
+  };
   const moveToCart = (item) => { add({ ...item, qty: 1 }); removeFromWishlist(item); };
 
   const subtotal = items.reduce((sum, item) => sum + Number(item.price || 0) * item.qty, 0);
