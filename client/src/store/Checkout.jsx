@@ -5,6 +5,7 @@ import api, { errMsg } from '../shared/api';
 import { useAuth } from '../shared/AuthContext';
 import { itemKey, money, useCart } from './CartContext';
 import CheckoutSteps from './CheckoutSteps';
+import { playOrderSound } from './sounds';
 
 const FIELDS = [
   ['full_name', 'Full name', 'name'], ['phone', 'Phone (10 digits)', 'tel'], ['line1', 'Address', 'street-address'],
@@ -61,6 +62,7 @@ export default function Checkout() {
         shipping_address: addr, coupon_code: coupon?.code, payment_method: 'cod',
       });
       localStorage.setItem('cutibo_addr', JSON.stringify(addr));
+      playOrderSound();
       clear(); setDone({ ...data, shipping_address: addr });
     } catch (err) { setMsg({ type: 'err', text: errMsg(err) }); } finally { setBusy(false); }
   };

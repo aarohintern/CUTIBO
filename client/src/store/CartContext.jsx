@@ -1,8 +1,9 @@
 // OWNER: Hannah. Cart + wishlist state, saved in the browser, synced with DB catalog, with toast & chime.
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, X } from 'lucide-react';
+import { CheckCircle2, Heart, X } from 'lucide-react';
 import api from '../shared/api';
+import { playCartSound, playWishlistSound } from './sounds';
 
 const Ctx = createContext(null);
 export const useCart = () => useContext(Ctx);
@@ -14,32 +15,6 @@ const readStoredItems = (key) => {
     return Array.isArray(stored) ? stored : [];
   } catch {
     return [];
-  }
-};
-
-// Soft two-note chime using Web Audio API (no external audio file needed)
-const playCartChime = () => {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const now = ctx.currentTime;
-    [523.25, 659.25].forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now + i * 0.08);
-      gain.gain.setValueAtTime(0.001, now + i * 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.08 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + i * 0.08);
-      osc.stop(now + i * 0.08 + 0.24);
-    });
-    setTimeout(() => ctx.close().catch(() => {}), 500);
-  } catch {
-    // Ignore audio errors if blocked by browser autoplay policy
   }
 };
 
@@ -114,9 +89,10 @@ export function CartProvider({ children }) {
   useEffect(() => localStorage.setItem('wishlist', JSON.stringify(wishlist)), [wishlist]);
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
-  const notify = (name) => {
-    playCartChime();
-    setToast(name || 'Item');
+  const notify = (name, kind = 'cart') => {
+    if (kind === 'wishlist') playWishlistSound();
+    else playCartSound();
+    setToast({ name: name || 'Item', kind });
     clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => setToast(null), 3000);
   };
@@ -141,12 +117,18 @@ export function CartProvider({ children }) {
 
   const addToWishlist = (rawItem) => {
     const item = resolveCatalogItem(rawItem);
-    setWishlist((current) => (current.some((e) => same(e, item)) ? current : [...current, item]));
+    const exists = wishlist.some((e) => same(e, item));
+    if (!exists) {
+      setWishlist((current) => [...current, item]);
+      notify(item.name, 'wishlist');
+    }
   };
   const removeFromWishlist = (item) => setWishlist((current) => current.filter((e) => !same(e, item)));
   const toggleWishlist = (rawItem) => {
     const item = resolveCatalogItem(rawItem);
-    setWishlist((current) => (current.some((e) => same(e, item)) ? current.filter((e) => !same(e, item)) : [...current, item]));
+    const exists = wishlist.some((e) => same(e, item));
+    setWishlist((current) => (exists ? current.filter((e) => !same(e, item)) : [...current, item]));
+    if (!exists) notify(item.name, 'wishlist');
   };
   const isWishlisted = (rawItem) => {
     const item = resolveCatalogItem(rawItem);
@@ -167,17 +149,21 @@ export function CartProvider({ children }) {
           aria-live="polite"
           className="fixed bottom-5 right-5 z-[1200] flex max-w-sm items-center gap-3 rounded-2xl border border-[#EEDDE2] bg-white px-4 py-3 text-sm text-[#342832] shadow-xl shadow-rose-900/10"
         >
-          <CheckCircle2 size={19} className="shrink-0 text-emerald-600" />
+          {toast.kind === 'wishlist'
+            ? <Heart size={19} className="shrink-0 fill-brand text-brand" />
+            : <CheckCircle2 size={19} className="shrink-0 text-emerald-600" />}
           <div className="min-w-0 flex-1">
-            <p className="truncate font-semibold">{toast}</p>
-            <p className="text-xs text-[#81747B]">Added to your bag</p>
+            <p className="truncate font-semibold">{toast.name}</p>
+            <p className="text-xs text-[#81747B]">
+              {toast.kind === 'wishlist' ? 'Saved to your wishlist' : 'Added to your bag'}
+            </p>
           </div>
           <Link
-            to="/cart"
+            to={toast.kind === 'wishlist' ? '/wishlist' : '/cart'}
             onClick={() => setToast(null)}
             className="shrink-0 rounded-full bg-brand px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-plum"
           >
-            View cart
+            {toast.kind === 'wishlist' ? 'Wishlist' : 'View cart'}
           </Link>
           <button
             type="button"
