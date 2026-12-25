@@ -1,49 +1,27 @@
-import { useEffect, useState } from 'react';
-import { Trash2 } from 'lucide-react';
-import api, { errMsg } from '../../shared/api';
-import { useAuth } from '../../shared/AuthContext';
+// OWNER: Hannah. Admin page: Manage products  (API: /api/products)
+import CrudPage from '../components/CrudPage';
 
 export default function Products() {
-  const { user } = useAuth();
-  const [items, setItems] = useState(null);
-  const [error, setError] = useState('');
-  const load = () => api.get('/products/admin/all').then((r) => setItems(r.data.items)).catch((e) => setError(errMsg(e)));
-  useEffect(() => { load(); }, []);
-
-  const toggle = async (p, field) => { await api.put(`/products/${p.id}`, { [field]: !p[field] }).catch((e) => setError(errMsg(e))); load(); };
-  const remove = async (p) => {
-    if (!window.confirm(`Delete "${p.name}"?`)) return;
-    await api.delete(`/products/${p.id}`).catch((e) => setError(errMsg(e)));
-    load();
-  };
-
   return (
-    <div>
-      <h1 className="text-2xl font-bold">Manage products</h1>
-      {error && <p role="alert" className="mt-3 text-rose-600">{error}</p>}
-      <div className="mt-6 overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-        <table className="w-full min-w-[640px] text-left text-sm">
-          <thead className="border-b border-slate-200 text-slate-500"><tr>
-            <th className="p-3 font-medium">Name</th><th className="p-3 font-medium">Category</th><th className="p-3 font-medium">Price</th>
-            <th className="p-3 font-medium">Stock</th><th className="p-3 font-medium">Trending</th><th className="p-3 font-medium">Visible</th><th className="p-3" />
-          </tr></thead>
-          <tbody>
-            {!items && <tr><td className="p-4 text-slate-500" colSpan={7}>Loading products…</td></tr>}
-            {items?.map((p) => (
-              <tr key={p.id} className="border-b border-slate-100 last:border-0">
-                <td className="p-3 font-medium">{p.name}</td>
-                <td className="p-3">{p.category_name}</td>
-                <td className="p-3">₹{p.price}</td>
-                <td className={`p-3 ${p.stock <= 5 ? 'font-semibold text-rose-600' : ''}`}>{p.stock}</td>
-                <td className="p-3"><input type="checkbox" checked={p.is_trending} onChange={() => toggle(p, 'is_trending')} aria-label="Trending" /></td>
-                <td className="p-3"><input type="checkbox" checked={p.is_active} onChange={() => toggle(p, 'is_active')} aria-label="Visible" /></td>
-                <td className="p-3 text-right">{user.role === 'admin' && <button onClick={() => remove(p)} className="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600" aria-label={`Delete ${p.name}`}><Trash2 size={16} /></button>}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="mt-3 text-sm text-slate-500">Add and edit forms come next.</p>
-    </div>
+    <CrudPage title="Manage products" listUrl="/products/admin/all" baseUrl="/products" addLabel="Add product"
+      fields={[
+        { name: 'name', label: 'Name', required: true, wide: true },
+        { name: 'description', label: 'Description', type: 'textarea' },
+        { name: 'price', label: 'Price (₹)', type: 'number', required: true },
+        { name: 'mrp', label: 'MRP (₹, before discount)', type: 'number' },
+        { name: 'category_id', label: 'Category', type: 'select', optionsUrl: '/categories', required: true },
+        { name: 'stock', label: 'Stock', type: 'number', required: true, default: 0 },
+        { name: 'age_group', label: 'Age group', type: 'select', options: ['', 'Newborn', 'Toddler', 'Preschool', 'Kids'] },
+        { name: 'sizes', label: 'Sizes', type: 'csv', placeholder: '0-6M, 6-12M, 1-2Y', hint: 'Separate with commas' },
+        { name: 'images', label: 'Image URLs', type: 'lines', hint: 'One link per line. Local images look like /images/kid1.webp' },
+        { name: 'is_trending', label: 'Show as trending', type: 'checkbox', default: false },
+        { name: 'is_active', label: 'Visible in the store', type: 'checkbox', default: true },
+      ]}
+      columns={[
+        { label: '', render: (r) => r.images?.[0] ? <img src={r.images[0]} alt="" className="h-10 w-10 rounded-lg object-cover" /> : <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-100 text-brand">{r.name[0]}</span> },
+        { label: 'Name', key: 'name' }, { label: 'Category', key: 'category_name' },
+        { label: 'Price', render: (r) => '₹' + r.price }, { label: 'Stock', render: (r) => <span className={r.stock <= 5 ? 'font-semibold text-rose-600' : ''}>{r.stock}</span> },
+        { label: 'Trending', render: (r) => (v) => (v ? "Yes" : "No")(r.is_trending) }, { label: 'Visible', render: (r) => (v) => (v ? "Yes" : "No")(r.is_active) },
+      ]} />
   );
 }
