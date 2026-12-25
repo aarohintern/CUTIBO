@@ -130,16 +130,85 @@ exports.invoice = asyncHandler(async (req, res) => {
 
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', `inline; filename="invoice-${order.order_no}.pdf"`);
-  const doc = new PDFDocument({ margin: 50 });
+  const doc = new PDFDocument({ margin: 45, size: 'A4' });
   doc.pipe(res);
-  const a = order.shipping_address;
-  doc.fontSize(20).text('Invoice', { align: 'right' });
-  doc.fontSize(10).text(`Order: ${order.order_no}`, { align: 'right' }).text(`Date: ${new Date(order.created_at).toDateString()}`, { align: 'right' });
-  doc.moveDown().fontSize(12).text('Bill to:', { underline: true });
-  doc.fontSize(10).text(`${a.full_name}\n${a.line1}\n${a.city}, ${a.state} - ${a.pincode}\nPhone: ${a.phone}`);
-  doc.moveDown();
-  items.forEach((i) => doc.text(`${i.name}${i.size ? ` (${i.size})` : ''}  x${i.qty}   Rs. ${i.price * i.qty}`));
-  doc.moveDown().text(`Subtotal: Rs. ${order.subtotal}`).text(`Discount: Rs. ${order.discount}`).text(`Shipping: Rs. ${order.shipping}`);
-  doc.fontSize(12).text(`Total: Rs. ${order.total}`, { underline: true });
+
+  const a = order.shipping_address || {};
+  const fmt = (n) => `Rs. ${Number(n || 0).toLocaleString('en-IN')}`;
+  const left = 45;
+  const right = 550;
+  const width = right - left;
+
+  // Header banner
+  doc.rect(0, 0, 595.28, 105).fill('#FCEBF0');
+  doc.fillColor('#342832').font('Helvetica-Bold').fontSize(24).text('CUTIBO', left, 28);
+  doc.fillColor('#A95670').font('Helvetica-Bold').fontSize(8).text('THE LITTLE LUXURY BOUTIQUE', left, 56, { characterSpacing: 1.5 });
+  doc.fillColor('#81747B').font('Helvetica').fontSize(8.5).text('Curated Kids Wear, Toys & Baby Essentials', left, 72);
+
+  doc.fillColor('#342832').font('Helvetica-Bold').fontSize(16).text('INVOICE', left, 28, { width, align: 'right' });
+  doc.fillColor('#594953').font('Helvetica').fontSize(9.5)
+    .text(`Order: ${order.order_no}`, left, 50, { width, align: 'right' })
+    .text(`Date: ${new Date(order.created_at).toLocaleDateString('en-IN', { dateStyle: 'medium' })}`, left, 64, { width, align: 'right' })
+    .text(`Status: ${String(order.status || 'placed').toUpperCase()}  |  ${order.payment_method === 'cod' ? 'Cash on Delivery' : 'Online'}`, left, 78, { width, align: 'right' });
+
+  // Bill / Ship To box
+  let y = 128;
+  doc.roundedRect(left, y, width, 86, 8).fillAndStroke('#FFF9F6', '#EEDDE2');
+  doc.fillColor('#A95670').font('Helvetica-Bold').fontSize(8.5).text('BILL & SHIP TO', left + 14, y + 12);
+  doc.fillColor('#342832').font('Helvetica-Bold').fontSize(11).text(a.full_name || 'Customer', left + 14, y + 26);
+  doc.fillColor('#594953').font('Helvetica').fontSize(9.5)
+    .text(`${a.line1 || ''}`, left + 14, y + 42)
+    .text(`${[a.city, a.state, a.pincode].filter(Boolean).join(', ')}`, left + 14, y + 56)
+    .text(`Phone: ${a.phone || 'N/A'}`, left + 14, y + 70);
+
+  // Table header
+  y = 236;
+  doc.rect(left, y, width, 26).fill('#342832');
+  doc.fillColor('#FFFFFF').font('Helvetica-Bold').fontSize(9);
+  doc.text('ITEM', left + 12, y + 8, { width: 250 });
+  doc.text('QTY', left + 275, y + 8, { width: 45, align: 'center' });
+  doc.text('PRICE', left + 330, y + 8, { width: 85, align: 'right' });
+  doc.text('AMOUNT', left + 425, y + 8, { width: 70, align: 'right' });
+
+  // Table rows
+  y += 26;
+  items.forEach((i, idx) => {
+    const rowH = 28;
+    if (idx % 2 === 0) doc.rect(left, y, width, rowH).fill('#FFF9F6');
+    const title = `${i.name}${i.size ? ` (Size: ${i.size})` : ''}`;
+    doc.fillColor('#342832').font('Helvetica').fontSize(9.5)
+      .text(title, left + 12, y + 9, { width: 255, ellipsis: true })
+      .text(String(i.qty), left + 275, y + 9, { width: 45, align: 'center' })
+      .text(fmt(i.price), left + 330, y + 9, { width: 85, align: 'right' })
+      .text(fmt(Number(i.price) * Number(i.qty)), left + 425, y + 9, { width: 70, align: 'right' });
+    doc.moveTo(left, y + rowH).lineTo(right, y + rowH).strokeColor('#F3E4E8').lineWidth(0.5).stroke();
+    y += rowH;
+  });
+
+  // Summary box
+  y += 18;
+  const sumX = 330;
+  const sumW = right - sumX;
+  const row = (label, val, bold = false, color = '#594953') => {
+    doc.fillColor(color).font(bold ? 'Helvetica-Bold' : 'Helvetica').fontSize(bold ? 11 : 9.5)
+      .text(label, sumX, y, { width: 110 })
+      .text(val, sumX + 110, y, { width: sumW - 110, align: 'right' });
+    y += bold ? 22 : 18;
+  };
+
+  row('Subtotal', fmt(order.subtotal));
+  if (Number(order.discount) > 0) {
+    row(`Discount${order.coupon_code ? ` (${order.coupon_code})` : ''}`, `- ${fmt(order.discount)}`, false, '#047857');
+  }
+  row('Shipping', Number(order.shipping) > 0 ? fmt(order.shipping) : 'Free');
+
+  doc.roundedRect(sumX - 10, y - 4, sumW + 10, 28, 6).fill('#FCEBF0');
+  y += 4;
+  row('Grand Total', fmt(order.total), true, '#342832');
+
+  // Footer
+  doc.fillColor('#81747B').font('Helvetica').fontSize(8.5)
+    .text('Thank you for shopping with Cutibo · Free shipping on orders above Rs. 999 · Cash on delivery available.', left, 760, { width, align: 'center' });
+
   doc.end();
 });
