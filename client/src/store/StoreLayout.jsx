@@ -112,12 +112,6 @@ export default function StoreLayout() {
                   My account
                 </Link>
 
-                {user.role !== 'customer' && (
-                  <Link to="/admin" onClick={() => setOpen(false)}>
-                    Admin
-                  </Link>
-                )}
-
                 <button onClick={() => {
                   logout();
                   setOpen(false);
@@ -134,10 +128,6 @@ export default function StoreLayout() {
             {user ? (
               <div className="store-account-links">
                 <Link to="/profile">My account</Link>
-
-                {user.role !== 'customer' && (
-                  <Link to="/admin">Admin</Link>
-                )}
 
                 <button onClick={logout}>Log out</button>
               </div>

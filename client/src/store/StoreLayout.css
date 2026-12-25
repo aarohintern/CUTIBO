@@ -10,19 +10,19 @@
   position: sticky;
   z-index: 1100;
   top: 0;
-  border-bottom: 1px solid #f0e1e5;
-  background: rgba(255, 255, 255, .96);
-  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201, 120, 145, 0.16);
+  background: rgba(255, 249, 246, 0.96);
+  backdrop-filter: blur(18px);
 }
 
 .store-header-inner {
   display: flex;
-  width: min(1320px, 100%);
-  min-height: 78px;
+  width: 100%;
+  min-height: 88px;
   align-items: center;
-  gap: clamp(12px, 2vw, 27px);
-  margin: 0 auto;
-  padding: 10px 24px;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 0 5%;
 }
 
 .store-wordmark {
@@ -30,13 +30,13 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 10px;
-  color: #49313f;
+  color: #342832;
   text-decoration: none;
 }
 
 .store-logo-img {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
   object-fit: cover;
 }
@@ -44,20 +44,20 @@
 .store-wordmark-text {
   display: flex;
   flex-direction: column;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 24px;
+  font-family: var(--heading);
+  font-size: 35px;
   font-weight: 700;
-  letter-spacing: .08em;
-  line-height: 1;
+  letter-spacing: 1px;
+  line-height: 0.9;
 }
 
 .store-wordmark-text span {
-  margin-top: 4px;
-  color: #bd7890;
-  font-family: "DM Sans", Arial, sans-serif;
+  margin-top: 8px;
+  color: #81747B;
+  font-family: var(--body);
   font-size: 7px;
   font-weight: 700;
-  letter-spacing: .12em;
+  letter-spacing: 2px;
 }
 
 .store-navigation {
@@ -65,13 +65,14 @@
   flex: 1 1 auto;
   align-items: center;
   justify-content: center;
-  gap: clamp(14px, 1.8vw, 25px);
+  gap: clamp(17px, 2.1vw, 32px);
 }
 
 .store-nav-link {
   position: relative;
-  color: #594953;
-  font-size: 12px;
+  padding: 10px 0;
+  color: #342832;
+  font-size: 11px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
