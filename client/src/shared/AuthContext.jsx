@@ -20,7 +20,13 @@ export function AuthProvider({ children }) {
     localStorage.setItem('user', JSON.stringify(data.user));
     setUser(data.user);
   };
+  const googleLogin = async (credential) => {
+    const { data } = await api.post('/auth/google', { credential });
+    localStorage.setItem('token', data.token);
+    localStorage.setItem('user', JSON.stringify(data.user));
+    setUser(data.user);
+  };
   const logout = () => { localStorage.clear(); setUser(null); };
 
-  return <Ctx.Provider value={{ user, login, register, logout }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ user, login, register, googleLogin, logout }}>{children}</Ctx.Provider>;
 }

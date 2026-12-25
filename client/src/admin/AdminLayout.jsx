@@ -34,6 +34,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen lg:flex">
       <aside className={`fixed inset-y-0 left-0 z-30 w-64 transform bg-white px-4 py-6 shadow-xl transition-transform lg:static lg:translate-x-0 lg:shadow-none lg:border-r lg:border-slate-200 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
+        <img src="/images/cutibo.png" alt="Cutibo" className="mx-3 mb-5 h-10 w-auto" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
         <p className="px-3 pb-4 text-xs font-semibold uppercase tracking-widest text-slate-500">System tools</p>
         <nav className="space-y-1">
           {NAV.map(({ to, label, icon: Icon, end, live }) => (
