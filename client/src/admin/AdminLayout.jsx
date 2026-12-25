@@ -1,6 +1,6 @@
 // OWNER: Hannah. Admin sidebar, header, and layout.
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, ShieldCheck, Package, ShoppingCart, Users, FileText, TrendingUp, Tag, Image, LayoutTemplate, Megaphone, Ticket, Menu, LogOut, ExternalLink, X } from 'lucide-react';
 import { useAuth } from '../shared/AuthContext';
 import api from '../shared/api';
@@ -22,7 +22,13 @@ export const NAV = [
 
 export default function Layout() {
   const { user, logout } = useAuth();
+  const nav = useNavigate();
   const [open, setOpen] = useState(false);
+
+  const handleLogout = () => {
+    nav('/', { replace: true });
+    logout();
+  };
 
   // Tell the server this admin is online (powers "Live admins")
   useEffect(() => {
@@ -93,7 +99,7 @@ export default function Layout() {
             <Link to="/" className="rounded-full border border-[#EEDDE2] px-3 py-1.5 text-xs font-semibold text-[#342832] hover:bg-[#FFF1F5] lg:hidden">
               Store
             </Link>
-            <button onClick={logout} className="flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium text-[#594953] transition hover:bg-[#FFF1F5] hover:text-brand">
+            <button onClick={handleLogout} className="flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium text-[#594953] transition hover:bg-[#FFF1F5] hover:text-brand">
               <LogOut size={16} /> Log out
             </button>
           </div>

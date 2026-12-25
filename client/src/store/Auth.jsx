@@ -45,8 +45,13 @@ export default function Auth() {
     setError('');
     setBusy(true);
     try {
-      mode === 'login' ? await login(f.email, f.password) : await register(f.name, f.email, f.password);
-      nav(next);
+      if (mode === 'login') {
+        const loggedIn = await login(f.email, f.password);
+        nav(loggedIn?.role !== 'customer' && !next.startsWith('/checkout') ? '/admin' : next);
+      } else {
+        await register(f.name, f.email, f.password);
+        nav(next);
+      }
     } catch (err) {
       setError(errMsg(err));
     } finally {
