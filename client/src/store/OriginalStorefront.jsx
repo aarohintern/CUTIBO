@@ -216,11 +216,13 @@ function App() {
 
             <header className="site-header">
 
-   <a href="/#home" className="brand-logo" onClick={closeMenu}>
-    <span className="cutibo-emblem">
-        <span className="emblem-flower">✿</span>
-        <span className="emblem-sparkle">✧</span>
-    </span>
+   <a href="/#home" className="brand-logo" onClick={closeMenu} style={{ flexDirection: "row", alignItems: "center", gap: "10px" }}>
+    <img
+        src="/images/cutibo.png"
+        alt=""
+        style={{ width: "36px", height: "36px", borderRadius: "10px", objectFit: "cover" }}
+        onError={(e) => { e.currentTarget.style.display = "none"; }}
+    />
     <span className="cutibo-logo-text">
         CUTIBO
         <small>THE LITTLE LUXURY BOUTIQUE</small>
@@ -1047,9 +1049,17 @@ function App() {
 
                     <div className="footer-brand">
 
-                        <a href="#home" className="brand-logo">
-                            cutibo<span>.</span>
-                            <small>THE LITTLE LUXURY BOUTIQUE</small>
+                        <a href="#home" className="brand-logo" style={{ flexDirection: "row", alignItems: "center", gap: "10px" }}>
+                            <img
+                                src="/images/cutibo.png"
+                                alt=""
+                                style={{ width: "34px", height: "34px", borderRadius: "10px", objectFit: "cover" }}
+                                onError={(e) => { e.currentTarget.style.display = "none"; }}
+                            />
+                            <span>
+                                CUTIBO<span style={{ color: "var(--rose-dark)" }}>.</span>
+                                <small>THE LITTLE LUXURY BOUTIQUE</small>
+                            </span>
                         </a>
 
                         <p>
@@ -1075,7 +1085,8 @@ function App() {
 
                         <a href="#about">Our Story</a>
                         <a href="#contact">Contact Us</a>
-                        <a href="#contact">Store Locations</a>
+                        <Link to="/shop">Shop All</Link>
+                        <Link to="/admin/login">Admin / Staff Portal</Link>
 
                     </div>
 

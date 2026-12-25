@@ -219,6 +219,7 @@ export default function StoreLayout() {
               <li><Link to="/wishlist">Wishlist</Link></li>
               <li><Link to="/orders">My orders</Link></li>
               <li><Link to={user ? '/profile' : '/login'}>{user ? 'My profile' : 'Sign in'}</Link></li>
+              <li><Link to="/admin/login">Admin / Staff portal</Link></li>
             </ul>
           </div>
 

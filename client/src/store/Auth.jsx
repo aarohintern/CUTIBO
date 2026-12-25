@@ -1,6 +1,6 @@
 // OWNER: Hannah. Customer sign in / register, with show-password and Google sign-in.
 import { useEffect, useRef, useState } from 'react';
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { Eye, EyeOff, Sparkles } from 'lucide-react';
 import { errMsg } from '../shared/api';
 import { useAuth } from '../shared/AuthContext';
@@ -162,6 +162,12 @@ export default function Auth() {
           >
             {mode === 'login' ? 'New here? Create an account' : 'Have an account? Sign in'}
           </button>
+
+          <div className="mt-6 border-t border-[#EEDDE2] pt-4 text-center">
+            <Link to="/admin/login" className="text-xs font-semibold text-[#81747B] transition hover:text-brand">
+              Staff or Admin? Sign in at the Admin Portal →
+            </Link>
+          </div>
         </form>
       </div>
     </div>
