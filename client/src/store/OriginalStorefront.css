@@ -4098,3 +4098,426 @@ header {
     letter-spacing: 1.3px;
     color: #bd7890;
 }
+/* =====================================================================
+   HOME PAGE FIX PACK (added at the END of OriginalStorefront.css)
+   1 hero layout  2 hero slideshow  3 lookbook spacing  4 age pills
+   5 scroll reveal  6 splash screen
+===================================================================== */
+
+/* ---------- 1. HERO: everything is anchored to ONE centred frame ---------- */
+.hero-visual {
+  width: 100%;
+  max-width: 640px;
+  height: 650px;
+  margin: 0 auto;
+}
+.hero-main-image {
+  top: 15px;
+  left: 50%;
+  right: auto;
+  width: 74%;
+  height: 560px;
+  transform: translateX(-50%);
+}
+.hero-floating-one { top: 40px; left: 2%; width: 150px; height: 185px; }
+.hero-floating-two { right: 2%; bottom: 95px; width: 150px; height: 165px; }
+/* the note sits BELOW the photo caption, so the two never overlap */
+.hero-floating-note { left: 6%; bottom: 4px; }
+.hero-decoration-one { top: 0; right: 8%; }
+.hero-decoration-two { bottom: 25px; left: auto; right: 32%; }
+
+@media (max-width: 900px) {
+  .hero-visual { height: 500px; max-width: 100%; }
+  .hero-main-image { width: 76%; height: 430px; }
+  .hero-floating-one { top: 30px; width: 105px; height: 130px; }
+  .hero-floating-two { bottom: 80px; width: 105px; height: 120px; }
+  .hero-floating-note { left: 2%; bottom: 6px; padding: 10px 12px; }
+}
+@media (max-width: 650px) {
+  .hero-visual { height: 470px; }
+  .hero-main-image { width: 72%; height: 400px; }
+  .hero-floating-one { top: 20px; left: 0; width: 90px; height: 112px; }
+  .hero-floating-two { right: 0; bottom: 75px; width: 90px; height: 105px; }
+  .hero-floating-note { left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap; }
+  .hero-decoration-two { display: none; }
+}
+
+/* ---------- 2. HERO SLIDESHOW: photos now cross-fade ---------- */
+.hero-slideshow { position: absolute; inset: 0; }
+.hero-main-image .hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease, transform 1s ease;
+}
+.hero-main-image .hero-slide.active { opacity: 1; }
+.hero-main-image-overlay, .hero-image-caption { z-index: 2; }
+
+/* ---------- 3. LOOKBOOK: nothing is clipped, even spacing ---------- */
+.lookbook-section { padding: 100px 7% 120px; overflow: visible; }
+.lookbook-card { height: auto !important; min-height: 0; transition: box-shadow 0.4s ease; }
+.lookbook-card:hover { box-shadow: 0 22px 45px rgba(91, 52, 66, 0.22); }
+.lookbook-bottom { position: relative; z-index: 2; margin-top: 50px; flex-wrap: wrap; }
+@media (min-width: 769px) {
+  .lookbook-grid { grid-template-rows: repeat(2, 260px) !important; }
+}
+
+/* ---------- 4. AGE GROUPS: four identical cards, four identical pills ---------- */
+.age-section { padding-top: 110px; }
+.age-section .age-grid { gap: 34px 26px; align-items: start; }
+.age-section .age-card {
+  display: grid !important;
+  grid-template-columns: 1fr 112px;
+  row-gap: 16px;
+  width: 100%;
+  max-width: 290px;
+  margin: 0 auto;
+}
+.age-section .age-card .age-image { grid-column: 1 / -1; transition: transform 0.4s ease, box-shadow 0.4s ease; }
+.age-section .age-card:hover .age-image { transform: translateY(-6px); box-shadow: 0 22px 40px rgba(0, 0, 0, 0.25); }
+.age-section .age-card h3,
+.age-section .age-card p {
+  display: flex !important;
+  align-items: center;
+  height: 46px;
+  margin: 0 !important;
+  white-space: nowrap;
+  text-shadow: none;
+}
+.age-section .age-card h3 {
+  justify-content: flex-start;
+  padding: 0 8px 0 20px !important;
+  border-radius: 999px 0 0 999px !important;
+  font-size: 19px;
+}
+.age-section .age-card p {
+  justify-content: center;
+  padding: 0 14px !important;
+  border-radius: 0 999px 999px 0 !important;
+  background: rgba(201, 120, 145, 0.92) !important;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+}
+@media (max-width: 760px) {
+  .age-section .age-card { grid-template-columns: 1fr 96px; max-width: 100%; }
+  .age-section .age-card h3 { font-size: 16px; padding-left: 14px !important; }
+  .age-section .age-card p { font-size: 11px; padding: 0 8px !important; }
+}
+
+/* ---------- 5. SCROLL REVEAL (uses 'translate', so hover effects keep working) ---------- */
+.reveal {
+  opacity: 0;
+  translate: 0 26px;
+  transition: opacity 0.8s ease, translate 0.8s ease, transform 0.4s ease, box-shadow 0.4s ease;
+}
+.reveal.in-view { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; translate: none; transition: none; }
+}
+
+/* ---------- 6. SPLASH SCREEN ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #fff9f6, #fcecf0 60%, #f8e3e8);
+  cursor: pointer;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.splash-leave { opacity: 0; visibility: hidden; }
+.splash-logo { width: 88px; height: 88px; border-radius: 24px; object-fit: cover; animation: splashPop 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.splash-name {
+  margin-top: 22px;
+  padding-left: 0.3em;
+  font-family: var(--heading);
+  font-size: clamp(34px, 7vw, 52px);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: #49313f;
+  animation: splashRise 0.9s 0.2s ease both;
+}
+.splash-tag { margin-top: 10px; font-size: 10px; font-weight: 700; letter-spacing: 0.35em; color: #bd7890; animation: splashRise 0.9s 0.45s ease both; }
+.splash-bar { margin-top: 34px; width: 120px; height: 3px; overflow: hidden; border-radius: 3px; background: #f0e1e5; }
+.splash-bar span { display: block; height: 100%; background: #c97891; transform-origin: left; animation: splashLoad 1.7s ease-in-out both; }
+@keyframes splashPop { from { opacity: 0; transform: scale(0.55) rotate(-8deg); } to { opacity: 1; transform: none; } }
+@keyframes splashRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes splashLoad { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* =====================================================================
+   HOME PAGE FIX PACK 2 (paste at the very END of OriginalStorefront.css,
+   below the first fix pack)
+   A: even spacing between sections   B: white label card under each arch
+===================================================================== */
+
+/* ---------- A. SPACING: change ONE number to loosen or tighten the whole page ---------- */
+:root { --space-y: 80px; }
+@media (max-width: 760px) { :root { --space-y: 56px; } }
+
+.lookbook-section { padding-top: var(--space-y); padding-bottom: var(--space-y); }
+.age-section { min-height: 0; padding-top: var(--space-y); padding-bottom: var(--space-y); }
+.story-section { padding-top: var(--space-y); padding-bottom: 40px; }
+.stores-section { padding-top: var(--space-y); padding-bottom: 0; }   /* the marquee now touches the bottom edge */
+.gallery-section { padding-top: var(--space-y); padding-bottom: var(--space-y); }
+
+/* marquees: no blank band above or below them */
+.top-running-banner { margin-top: 0; margin-bottom: 0; }
+.stores-marquee { margin-top: var(--space-y); margin-bottom: 0; }
+
+/* ---------- B. AGE GROUPS: one white card tucked under each arch ---------- */
+.age-section .age-grid { gap: 40px 28px; }
+.age-section .age-card {
+  grid-template-columns: 1fr !important;
+  row-gap: 0 !important;
+  max-width: 290px;
+}
+.age-section .age-card .age-image { grid-column: auto; }
+
+.age-section .age-card h3,
+.age-section .age-card p {
+  position: relative;
+  z-index: 3;
+  display: block !important;
+  width: 86%;
+  height: auto !important;
+  justify-self: center;
+  margin: 0 !important;
+  background: #ffffff !important;
+  text-align: center;
+  white-space: normal;
+  text-shadow: none !important;
+}
+.age-section .age-card h3 {
+  margin-top: -46px !important;               /* tucks the card over the bottom of the photo */
+  padding: 20px 14px 3px !important;
+  border-radius: 20px 20px 0 0 !important;
+  color: #342832 !important;
+  font-family: var(--heading);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+  box-shadow: 0 -8px 20px rgba(35, 20, 28, 0.1);
+  transition: color 0.3s ease;
+}
+.age-section .age-card p {
+  padding: 0 14px 18px !important;
+  border-radius: 0 0 20px 20px !important;
+  color: #c97891 !important;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  box-shadow: 0 18px 30px rgba(35, 20, 28, 0.22);
+}
+.age-section .age-card:hover h3 { color: #c97891 !important; }
+
+@media (max-width: 760px) {
+  .age-section .age-card { max-width: 100%; }
+  .age-section .age-card h3 { margin-top: -38px !important; padding-top: 16px !important; font-size: 18px; }
+  .age-section .age-card p { font-size: 9px; letter-spacing: 1.4px; padding-bottom: 14px !important; }
+}
+/* =====================================================================
+   HOME PAGE FIX PACK 3 (paste at the very END of OriginalStorefront.css,
+   below fix packs 1 and 2)
+   Age section + About section now match the soft pink/cream look,
+   and the spacing between sections is tighter.
+===================================================================== */
+
+/* ---------- Tighter, even spacing (this replaces the 80px in pack 2) ---------- */
+:root { --space-y: 64px; }
+@media (max-width: 760px) { :root { --space-y: 48px; } }
+
+.lookbook-heading { margin-bottom: 36px; }
+.lookbook-bottom { margin-top: 36px; }
+.section-heading { margin-bottom: 44px; }
+
+/* ---------- AGE GROUPS: light and soft instead of dark ---------- */
+.age-section { background: linear-gradient(180deg, #fff1f5 0%, #fbe3ea 100%); }
+.age-section .age-background { opacity: 0.2; }                      /* the slideshow stays as a faint ghost */
+.age-section .age-background-overlay {
+  background: linear-gradient(180deg, rgba(255, 249, 246, 0.92), rgba(252, 232, 238, 0.82) 55%, rgba(250, 226, 234, 0.92));
+}
+.age-section .section-heading h2 { color: #342832 !important; text-shadow: none !important; }
+.age-section .section-heading h2 em { color: #c97891 !important; }
+.age-section .section-heading p { color: #81747b !important; text-shadow: none !important; }
+.age-section .eyebrow { color: #c97891 !important; }
+.age-section .eyebrow span { background: #c97891; }
+
+/* white ring around each arch, the same finish as the hero photo */
+.age-section .age-image { box-shadow: 0 0 0 6px #ffffff, 0 18px 35px rgba(169, 86, 112, 0.18); }
+.age-section .age-card h3 { box-shadow: 0 -6px 16px rgba(169, 86, 112, 0.08); }
+.age-section .age-card p { box-shadow: 0 18px 30px rgba(169, 86, 112, 0.18); }
+.age-section .age-card:hover .age-image { box-shadow: 0 0 0 6px #ffffff, 0 24px 40px rgba(169, 86, 112, 0.26); }
+
+/* ---------- ABOUT / STORY: one consistent font and readable sizes ---------- */
+.story-layout { gap: 64px; }
+.story-section .story-intro,
+.story-section .story-description {
+  font-family: inherit !important;
+  font-style: normal !important;
+  font-size: 15px !important;
+  line-height: 1.9 !important;
+}
+.story-section .story-intro { font-weight: 600 !important; }
+.story-section .story-description { font-weight: 400 !important; }
+.story-section .story-eyebrow { font-size: 11px; letter-spacing: 3px; }
+.story-section .story-feature h4 { font-size: 17px; }
+.story-section .story-feature p { font-size: 12.5px; line-height: 1.7; }
+.story-section .story-feature { box-shadow: 0 8px 22px rgba(169, 86, 112, 0.07); }
+
+/* =========================================
+   LOOKBOOK — REDUCED EXCESSIVE SPACING
+========================================= */
+
+.lookbook-section {
+    padding: 55px 7% 40px !important;
+}
+
+.lookbook-heading {
+    margin: 0 auto 28px !important;
+}
+
+.lookbook-heading .lookbook-eyebrow {
+    margin-bottom: 10px;
+}
+
+.lookbook-heading h2 {
+    margin-bottom: 8px;
+}
+
+.lookbook-bottom {
+    margin-top: 22px !important;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .lookbook-section {
+        padding: 45px 5% 35px !important;
+    }
+
+    .lookbook-heading {
+        margin-bottom: 24px !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+    .lookbook-section {
+        padding: 35px 5% 30px !important;
+    }
+
+    .lookbook-heading {
+        margin-bottom: 20px !important;
+    }
+
+    .lookbook-bottom {
+        margin-top: 18px !important;
+    }
+}
+
+/* =========================================
+   AGE GROUPS — SOFT BOUTIQUE AESTHETIC
+========================================= */
+
+.age-section {
+    background: linear-gradient(
+        180deg,
+        #fceef1 0%,
+        #fff7f3 55%,
+        #f8e8ec 100%
+    ) !important;
+
+    min-height: auto;
+    padding: 85px 5% !important;
+}
+
+/* Remove slideshow background */
+.age-section .age-background {
+    display: none;
+}
+
+.age-section .age-background-overlay {
+    display: none;
+}
+
+/* Heading */
+.age-section .section-heading h2,
+.age-section .section-heading p {
+    color: #342832 !important;
+}
+
+.age-section .section-heading h2 em {
+    color: #c97891 !important;
+}
+
+.age-section .eyebrow {
+    color: #c97891 !important;
+}
+
+/* Cards */
+.age-section .age-card {
+    transition: transform 0.35s ease;
+}
+
+.age-section .age-card:hover {
+    transform: translateY(-8px);
+}
+
+.age-section .age-image {
+    border-radius: 150px 150px 18px 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(120, 70, 85, 0.13);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .age-section {
+        padding: 55px 5% !important;
+    }
+}
+
+/* Lookbook to Age Groups transition */
+
+.lookbook-age-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 12px 0;
+    background: #fff9f6;
+}
+
+.lookbook-age-divider span {
+    width: 75px;
+    height: 1px;
+    background: #dfb3c0;
+}
+
+.lookbook-age-divider div {
+    color: #c97891;
+    font-size: 23px;
+}
+
+/* AGE GROUP MARQUEE — TIGHTER BRAND STORY TRANSITION */
+
+.top-running-banner {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 16px 0 !important;
+}
+
+/* Reduce the blank space below the marquee */
+.story-section {
+    padding-top: 30px !important;
+}
+
+@media (max-width: 768px) {
+    .story-section {
+        padding-top: 25px !important;
+    }
+}

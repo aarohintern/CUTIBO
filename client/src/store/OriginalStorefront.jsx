@@ -169,12 +169,41 @@ function AgeBackground({ images }) {
     );
 }
 
+function Splash() {
+    const reduce = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const alreadySeen = () => { try { return sessionStorage.getItem("cutibo_splash"); } catch { return "1"; } };
+    const [show, setShow] = useState(() => !reduce && !alreadySeen());
+    const [leaving, setLeaving] = useState(false);
+    const finish = () => {
+        try { sessionStorage.setItem("cutibo_splash", "1"); } catch { /* ignore */ }
+        setShow(false);
+    };
+ 
+    useEffect(() => {
+        if (!show) return;
+        const a = setTimeout(() => setLeaving(true), 1700);
+        const b = setTimeout(finish, 2300);
+        return () => { clearTimeout(a); clearTimeout(b); };
+    }, [show]);
+ 
+    if (!show) return null;
+ 
+    return (
+        <div className={`splash ${leaving ? "splash-leave" : ""}`} onClick={finish} role="presentation">
+            <img src="/images/cutibo.png" alt="" className="splash-logo" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+            <div className="splash-name">CUTIBO</div>
+            <div className="splash-tag">THE LITTLE LUXURY BOUTIQUE</div>
+            <div className="splash-bar"><span /></div>
+        </div>
+    );
+}
+
+
 // ==========================================
 // MAIN APP
 // ==========================================
 
 function App() {
-
 
     const location = useLocation();
     const isDressesPage = location.pathname === "/dresses";
@@ -198,8 +227,32 @@ function App() {
     }, []);
     const closeMenu = () => setMenuOpen(false);
 
+    // Fade-in on scroll for the main cards
+    useEffect(() => {
+        const items = document.querySelectorAll(
+            ".lookbook-card, .age-card, .story-feature, .store-card, .gallery-editorial-item"
+        );
+        if (!("IntersectionObserver" in window)) {
+            items.forEach((el) => el.classList.add("in-view"));
+            return;
+        }
+        const observer = new IntersectionObserver(
+            (entries) => entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("in-view");
+                    observer.unobserve(entry.target);
+                }
+            }),
+            { threshold: 0.15 }
+        );
+        items.forEach((el) => { el.classList.add("reveal"); observer.observe(el); });
+        return () => observer.disconnect();
+    }, [location.pathname]);
+
     return (
         <div className="site-wrapper">
+
+            {location.pathname === "/" && <Splash />}
 
             {/* ANNOUNCEMENT BAR */}
 
@@ -571,6 +624,13 @@ function App() {
 
                         </section>
 
+
+                        <div className="lookbook-age-divider">
+    <span></span>
+    <div>✧</div>
+    <span></span>
+</div>
+
                         {/* =================================
                     AGE CATEGORIES
                     New animated background slideshow
@@ -638,9 +698,7 @@ function App() {
                             </div>
 
                         </section>
-                        <br>
-                        </br>
-                        <br></br>
+                    
                         {/* RUNNING PROMOTIONAL BANNER */}
                         <div className="top-running-banner">
                             <div className="running-banner-track">
