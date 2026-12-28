@@ -11,6 +11,12 @@ app.use(cors({ origin: process.env.CLIENT_URL ? process.env.CLIENT_URL.split(','
 app.use(express.json({ limit: '1mb' }));
 if (process.env.NODE_ENV !== 'production') app.use(morgan('dev'));
 
+app.get('/', (req, res) => res.json({
+  name: 'Cutibo API',
+  status: 'running',
+  health: '/api/health',
+  docs: 'https://github.com/aarohintern/CUTIBO#api-overview'
+}));
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 app.use('/api/auth', require('./routes/auth'));

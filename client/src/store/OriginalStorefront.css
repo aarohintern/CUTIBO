@@ -4521,3 +4521,29 @@ header {
         padding-top: 25px !important;
     }
 }
+
+@media (max-width: 600px) {
+  .chat-bubble {
+    width: 46px !important;
+    height: 46px !important;
+    right: 14px !important;
+    bottom: 14px !important;
+    font-size: 20px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-section,
+  .lookbook-section,
+  .age-section,
+  .story-section,
+  .stores-section {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .gallery-editorial-grid {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
