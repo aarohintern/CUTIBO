@@ -49,5 +49,5 @@ Two Vercel projects from this repository: `server` (Root Directory `server`) and
 
 ## Team
 
-- **Hannah Johnson:** authentication and roles, orders and invoices, staff, dashboard, admin panel, cart, checkout and account pages, API deployment
+- **Hannah:** authentication and roles, orders and invoices, staff, dashboard, admin panel, cart, checkout and account pages, API deployment
 - **Aiswarya:** storefront design and pages, product, category, content and coupon APIs, frontend deployment
