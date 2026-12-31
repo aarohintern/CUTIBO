@@ -14,7 +14,11 @@ const FIELDS = [
 ];
 const RULES = {
   full_name: (v) => (v.trim().length >= 2 ? '' : 'Enter your full name'),
-  phone: (v) => (/^[6-9]\d{9}$/.test(v.trim()) ? '' : 'Enter a valid 10-digit mobile number'),
+  phone: (v) => (
+    /^[6-9]\d{9}$/.test(v.trim()) && !/^(\d)\1{9}$/.test(v.trim())
+      ? ''
+      : 'Enter a valid 10-digit Indian mobile number'
+  ),
   line1: (v) => (v.trim().length >= 5 ? '' : 'Enter your full address'),
   city: (v) => (v.trim() ? '' : 'Enter your city'),
   state: (v) => (v.trim() ? '' : 'Enter your state'),
@@ -49,6 +53,33 @@ export default function Checkout() {
   const discount = coupon?.discount || 0;
   const shipping = subtotal - discount >= FREE_SHIPPING_ABOVE ? 0 : SHIPPING_FEE;
   const total = Math.max(0, subtotal - discount + shipping);
+
+  const handleFieldChange = (e, fieldName) => {
+    let { value } = e.target;
+
+    // Keep the phone field numeric and restrict it to 10 digits while typing.
+    if (fieldName === 'phone') {
+      value = value.replace(/\D/g, '').slice(0, 10);
+    }
+
+    setAddr((current) => ({ ...current, [fieldName]: value }));
+
+    // Revalidate a field as the user corrects it, if it already has an error.
+    if (errors[fieldName]) {
+      setErrors((current) => ({
+        ...current,
+        [fieldName]: RULES[fieldName](value),
+      }));
+    }
+  };
+
+  const handleFieldBlur = (e, fieldName) => {
+    const value = String(e.target.value || '').trim();
+    setErrors((current) => ({
+      ...current,
+      [fieldName]: RULES[fieldName](value),
+    }));
+  };
 
   const applyCoupon = async (overrideCode) => {
     const clean = String(overrideCode ?? code).trim().toUpperCase();
@@ -104,11 +135,16 @@ export default function Checkout() {
               <label htmlFor={k} className="text-sm font-medium text-plum">{label}</label>
               <input
                 id={k}
+                type={k === 'phone' ? 'tel' : 'text'}
+                inputMode={k === 'phone' || k === 'pincode' ? 'numeric' : undefined}
+                pattern={k === 'phone' ? '[0-9]*' : undefined}
+                maxLength={k === 'phone' ? 10 : k === 'pincode' ? 6 : undefined}
                 autoComplete={auto}
                 value={addr[k] || ''}
                 aria-invalid={!!errors[k]}
                 aria-describedby={errors[k] ? `${k}-err` : undefined}
-                onChange={(e) => { setAddr({ ...addr, [k]: e.target.value }); if (errors[k]) setErrors({ ...errors, [k]: '' }); }}
+                onChange={(e) => handleFieldChange(e, k)}
+                onBlur={(e) => handleFieldBlur(e, k)}
                 className={`mt-1 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-plum focus:outline-none ${errors[k] ? 'border-rose-500' : 'border-[#EEDDE2] focus:border-brand'}`}
               />
               {errors[k] && <p id={`${k}-err`} className="mt-1 text-xs text-rose-600">{errors[k]}</p>}
